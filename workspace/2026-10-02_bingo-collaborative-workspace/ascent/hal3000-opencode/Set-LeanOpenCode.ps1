@@ -24,7 +24,7 @@ function Set-Prop($object, $name, $value) { $object | Add-Member -NotePropertyNa
 
 # Skills a BCW development chat starts with; the agents below see every skill.
 $devSkills = 'tdd', 'diagnosing-bugs', 'systematic-debugging', 'code-review', 'codebase-design', 'domain-modeling',
-  'verification-before-completion', 'writing-plans', 'executing-plans', 'resolving-merge-conflicts', 'bcw-plow', 'plan'
+  'verification-before-completion', 'writing-plans', 'executing-plans', 'resolving-merge-conflicts', 'bcw-plow', 'plan', 'ms-access-vcs'
 $skill = [ordered]@{ '*' = 'deny' }; foreach ($s in $devSkills) { $skill[$s] = 'allow' }
 
 # ComfyUI tools that would install, update, download or start a ComfyUI on HAL3000, or use paid cloud models.
