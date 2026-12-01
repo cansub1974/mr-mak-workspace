@@ -36,6 +36,13 @@ ALREADY INSTALLED? Close OpenCode and run LEAN-OPENCODE.bat instead: it applies 
 /rampup to the existing install in a few seconds, and keeps the old settings as opencode.json.bak-<date>.
 If the Ascent was not reachable, the Gitea step is skipped with a message; re-run the .bat later.
 
+CHOOSE TOOLS AND SKILLS FOR ONE FOLDER
+- Run CHOOSE-OPENCODE-TOOLS.bat (or drop a project folder on it) and pick the folder. Tick the MCP tools (Playwright,
+  Blender, FreeCAD, ComfyUI) and the skills OpenCode should use there, then Save. It writes opencode.json in that folder;
+  your normal settings stay as they are. Restart OpenCode in that folder. "Back to normal" removes the folder's choices.
+- ComfyUI turned on this way keeps its blocks (no installing, downloading, updating or paid models).
+- For one chat only, pick the browser, cad or images agent instead (agent picker, Tab in the terminal version).
+
 SAFETY RULES BUILT IN
 - File edits, commands and reading outside the work folder run without asking. OpenCode still asks before reading .env
   files and when it repeats the same action three times in a row. Web fetches are off (no internet at work).

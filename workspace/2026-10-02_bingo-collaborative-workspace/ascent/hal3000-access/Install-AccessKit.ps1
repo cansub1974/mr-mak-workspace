@@ -3,7 +3,8 @@ Access development kit for HAL3000: the MSAccess VCS add-in (v5.1.0) and OpenCod
 Offline, no administrator rights. Needs Microsoft Access (Office 16) and, for the OpenCode part, OpenCode-HAL3000.
 - Installs the add-in for this Windows user (%AppData%\MSAccessVCS). It runs its own silent installer; for that one
   step this script trusts its private copy folder in Access, and removes that trust afterwards.
-- Copies the ms-access-vcs skill into OpenCode, allows it in the default agent, and adds the MCM rules (mcm-access.md).
+- Adds two OpenCode skills, usable from any folder and read only when a chat needs them: ms-access-vcs (the Access
+  text format) and mcm-access (the MCM working copy, commands and the tables BCW reads).
 - Puts Mcm-Dev.ps1 in C:\OpenCode\mcm\tools for START-MCM-DEV.bat and for OpenCode.
 Re-running is safe. Close Microsoft Access first.
 #>
@@ -63,7 +64,7 @@ New-ItemProperty -Path $work -Name Description -Value 'MCM dev kit: working copy
 Write-Host "Mcm-Dev.ps1 is in $WorkRoot\tools; Access trusts $WorkRoot for the working copy."
 
 if (-not $SkipOpenCode) {
-  Step 'Adding the Access skill and the MCM rules to OpenCode'
+  Step 'Adding the Access skills to OpenCode (any folder)'
   $cfg = Join-Path $env:USERPROFILE '.config\opencode'
   $file = Join-Path $cfg 'opencode.json'
   if (!(Test-Path -LiteralPath $file)) {
@@ -71,16 +72,16 @@ if (-not $SkipOpenCode) {
   } else {
     $skills = Join-Path $cfg 'skills'
     New-Item -ItemType Directory -Force $skills | Out-Null
-    Copy-Item -LiteralPath (Join-Path $src 'skill\ms-access-vcs') $skills -Recurse -Force
-    Copy-Item -LiteralPath (Join-Path $src 'mcm-access.md') (Join-Path $cfg 'mcm-access.md') -Force
-    Copy-Item -LiteralPath $file ("$file.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+    foreach ($s in 'ms-access-vcs', 'mcm-access') { Copy-Item -LiteralPath (Join-Path $src "skill\$s") $skills -Recurse -Force }
+    # The lean settings allow only listed skills; allow these two.
     $c = Get-Content -LiteralPath $file -Raw -Encoding UTF8 | ConvertFrom-Json
-    $rules = ($cfg + '\mcm-access.md') -replace '\\', '/'
-    $list = @($c.instructions | Where-Object { $_ -and $_ -ne $rules }) + $rules
-    $c | Add-Member -NotePropertyName instructions -NotePropertyValue $list -Force
-    if ($c.permission -and $c.permission.skill) { $c.permission.skill | Add-Member -NotePropertyName 'ms-access-vcs' -NotePropertyValue 'allow' -Force }
-    [IO.File]::WriteAllText($file, ($c | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding $false))
-    Write-Host 'OpenCode: skill ms-access-vcs added and allowed; MCM rules loaded in every chat. Restart OpenCode to pick them up.'
+    $rules = $c.permission.skill
+    if ($rules -is [Management.Automation.PSCustomObject] -and ($rules.'ms-access-vcs' -ne 'allow' -or $rules.'mcm-access' -ne 'allow')) {
+      Copy-Item -LiteralPath $file ("$file.bak-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
+      foreach ($s in 'ms-access-vcs', 'mcm-access') { $rules | Add-Member -NotePropertyName $s -NotePropertyValue 'allow' -Force }
+      [IO.File]::WriteAllText($file, ($c | ConvertTo-Json -Depth 20), (New-Object Text.UTF8Encoding $false))
+    }
+    Write-Host 'OpenCode: skills ms-access-vcs and mcm-access added, in every folder. Restart OpenCode to pick them up.'
   }
 }
 

@@ -22,9 +22,10 @@ $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 if (!$Quiet) { Copy-Item $file "$file.bak-$stamp" }
 function Set-Prop($object, $name, $value) { $object | Add-Member -NotePropertyName $name -NotePropertyValue $value -Force }
 
-# Skills a BCW development chat starts with; the agents below see every skill.
+# Skills a BCW development chat starts with; the agents below see every skill. The last two come with the Access kit.
 $devSkills = 'tdd', 'diagnosing-bugs', 'systematic-debugging', 'code-review', 'codebase-design', 'domain-modeling',
-  'verification-before-completion', 'writing-plans', 'executing-plans', 'resolving-merge-conflicts', 'bcw-plow', 'plan', 'ms-access-vcs'
+  'verification-before-completion', 'writing-plans', 'executing-plans', 'resolving-merge-conflicts', 'bcw-plow', 'plan',
+  'ms-access-vcs', 'mcm-access'
 $skill = [ordered]@{ '*' = 'deny' }; foreach ($s in $devSkills) { $skill[$s] = 'allow' }
 
 # ComfyUI tools that would install, update, download or start a ComfyUI on HAL3000, or use paid cloud models.
