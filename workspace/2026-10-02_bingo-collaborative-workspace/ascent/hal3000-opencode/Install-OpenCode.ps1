@@ -24,7 +24,7 @@ $tar = Join-Path $env:SystemRoot 'System32\tar.exe'   # Windows' own tar (not Gi
 function J($p) { ($p -replace '\\','/') }
 
 Step 'Checking the package'
-foreach ($f in 'payload.zip','PortableGit.7z.exe','opencode-cache.zip','opencode-desktop-win-x64.exe','AGENTS.md','SHA256SUMS.txt') { if (!(Test-Path (Join-Path $src $f))) { throw "Missing $f beside this installer." } }
+foreach ($f in 'payload.zip','PortableGit.7z.exe','opencode-cache.zip','opencode-desktop-win-x64.exe','AGENTS.md','Set-LeanOpenCode.ps1','SHA256SUMS.txt') { if (!(Test-Path (Join-Path $src $f))) { throw "Missing $f beside this installer." } }
 foreach ($line in Get-Content (Join-Path $src 'SHA256SUMS.txt')) {
   if (-not $line.Trim()) { continue }
   $h, $n = $line -split '\s+\*?', 2
@@ -90,35 +90,10 @@ $config = [ordered]@{
         '--freecadcmd', (J (Join-Path $env:LOCALAPPDATA 'Programs\FreeCAD 1.1\bin\FreeCADCmd.exe')))
       environment = @{ PYTHONPATH = (J "$root\freecad-lib") } }
   }
-  # ComfyUI MCP: generate and run workflows on the Ascent's ComfyUI. Tools that would install, update,
-  # download or start a ComfyUI on HAL3000, or use paid cloud models, are switched off.
-  tools = [ordered]@{
-    'comfy_launch_comfyui' = $false; 'comfy_stop_comfyui' = $false; 'comfy_restart_comfyui' = $false; 'comfy_update_comfyui' = $false
-    'comfy_switch_comfyui_version' = $false; 'comfy_install_node' = $false; 'comfy_download_model' = $false; 'comfy_download' = $false
-    'comfy_auth_login' = $false; 'comfy_partner_generate' = $false; 'comfy_emit_partner_workflow' = $false
-  }
-  permission = [ordered]@{
-    read = [ordered]@{ '*' = 'allow'; '*.env' = 'ask'; '*.env.*' = 'ask'; '*.env.example' = 'allow' }
-    edit = [ordered]@{ '*' = 'ask'; '*Documents?BCW*' = 'deny'; '*\.git\*' = 'deny'; '*/.git/*' = 'deny' }
-    bash = [ordered]@{
-      '*' = 'ask'
-      'git status*' = 'allow'; 'git log*' = 'allow'; 'git diff*' = 'allow'; 'git show*' = 'allow'; 'git branch' = 'allow'; 'git branch -a' = 'allow'; 'git fetch*' = 'allow'
-      'ls*' = 'allow'; 'dir*' = 'allow'; 'cat *' = 'allow'; 'head *' = 'allow'; 'tail *' = 'allow'; 'grep *' = 'allow'; 'rg *' = 'allow'; 'wc *' = 'allow'; 'pwd' = 'allow'
-      'docker ps*' = 'allow'; 'docker logs*' = 'allow'; 'docker inspect*' = 'allow'; 'docker compose ps*' = 'allow'; 'docker images*' = 'allow'; 'docker stats --no-stream*' = 'allow'
-      'ipconfig*' = 'allow'; 'ping *' = 'allow'
-      'rm -r*' = 'deny'; 'rm -fr*' = 'deny'; 'rm -rf*' = 'deny'; 'rmdir *' = 'deny'; 'rd /s*' = 'deny'; 'del /s*' = 'deny'; '*Remove-Item*-Recurse*' = 'deny'; 'format *' = 'deny'
-      'docker rm*' = 'deny'; 'docker stop*' = 'deny'; 'docker kill*' = 'deny'; 'docker restart*' = 'deny'; 'docker volume*' = 'deny'; 'docker system*' = 'deny'
-      'docker compose down*' = 'deny'; 'docker compose stop*' = 'deny'; 'docker compose rm*' = 'deny'; 'docker compose up*' = 'deny'
-      'git push*--force*' = 'deny'; 'git push -f*' = 'deny'; 'git push*--delete*' = 'deny'; 'git reset --hard*' = 'deny'; 'git clean*' = 'deny'; 'git checkout -- *' = 'deny'
-      'shutdown*' = 'deny'; '*Restart-Computer*' = 'deny'; '*Stop-Computer*' = 'deny'; '*Stop-Service*' = 'deny'; 'sc stop*' = 'deny'; 'sc delete*' = 'deny'; 'net user*' = 'deny'; 'reg delete*' = 'deny'; '*Set-ExecutionPolicy*' = 'deny'
-    }
-    external_directory = 'ask'
-    webfetch = 'ask'
-    websearch = 'deny'
-    doom_loop = 'ask'
-  }
 }
 [IO.File]::WriteAllText("$cfg\opencode.json", ($config | ConvertTo-Json -Depth 12), (New-Object Text.UTF8Encoding $false))
+# Tools, agents, skills, permissions and /rampup: one source, shared with LEAN-OPENCODE.bat.
+& (Join-Path $src 'Set-LeanOpenCode.ps1') -ConfigDir $cfg -Quiet
 
 Step 'Creating the launcher'
 New-Item -ItemType Directory -Force $WorkRoot | Out-Null
@@ -174,11 +149,16 @@ if (-not $SkipGitea) {
     & $git config --global "credential.$GiteaUrl.helper" manager
     & $git config --global "credential.$GiteaUrl.username" opencode
     $repo = Join-Path $WorkRoot 'bcw'
-    if (!(Test-Path "$repo\.git")) { & $git clone -b release/0.17 "$GiteaUrl/bmt01/bcw.git" $repo; if ($LASTEXITCODE) { throw 'clone failed' } }
+    $fresh = !(Test-Path "$repo\.git")
+    if ($fresh) { & $git clone "$GiteaUrl/bmt01/bcw.git" $repo; if ($LASTEXITCODE) { throw 'clone failed' } }
     else { & $git -C $repo fetch origin }
+    # The newest release branch on Gitea; an existing copy keeps its branch (switching is the owner's call).
+    $newest = & $git -C $repo for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin/release |
+      Sort-Object { try { [version]($_ -replace '^release/', '') } catch { [version]'0.0' } } | Select-Object -Last 1
+    if ($fresh -and $newest) { & $git -C $repo switch $newest }
     & $git -C $repo config user.name 'OpenCode on HAL3000'
     & $git -C $repo config user.email 'opencode@hal3000.local'
-    Write-Host "BCW code is in $repo (branch release/0.17). OpenCode commits and pushes there; the USB export brings it home."
+    Write-Host "BCW code is in $repo (branch $(& $git -C $repo branch --show-current); newest on Gitea: $newest). OpenCode commits and pushes there; the USB export brings it home."
   } catch {
     Write-Host "Gitea step skipped: $($_.Exception.Message). Everything else is installed; re-run INSTALL-OPENCODE.bat when the Ascent is reachable." -ForegroundColor Yellow
   }

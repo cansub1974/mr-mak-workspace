@@ -14,8 +14,12 @@ production machine with no internet. The model is Inkling 2 Mini on the Ascent G
 
 ## Developing BCW
 
-- Code lives in `C:\OpenCode\bcw` (Gitea on the Ascent, branch `release/0.17`).
-  Read its `AGENTS.md` and `docs/WORK-SYNC.md` first.
+- Code lives in `C:\OpenCode\bcw` (Gitea on the Ascent, branch `release/0.19`).
+  Its `AGENTS.md` is loaded for you; `/rampup` reads `CONTEXT.md`, `GLOSSARY.md`
+  and `docs/WORK-SYNC.md`.
+- Read only what the task needs. Find code with grep and glob, then read the
+  relevant part of a file; do not read whole folders, long files or the docs
+  folder "to get familiar". The model is local and every token is slow.
 - Make small, reviewed changes: one fix per commit, the reason in the message.
   Commit and push only when the owner asks. Never force-push, rewrite history
   or delete branches. Gitea refuses those anyway.

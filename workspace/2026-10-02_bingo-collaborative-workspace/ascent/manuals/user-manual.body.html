@@ -1,5 +1,5 @@
 <h1>BCW and the Ascent: User Manual</h1>
-<p class="subtitle">Bingo Collaborative Workspace V0.18 with the Ascent AI server. For everyone who uses BCW day to day. November 2026.</p>
+<p class="subtitle">Bingo Collaborative Workspace V0.20 with the Ascent AI server. For everyone who uses BCW day to day. November 2026.</p>
 <!--TOC-->
 
 <h2>1. What this system is</h2>
@@ -96,7 +96,8 @@
 <tr><td><strong>Look up project data</strong></td><td>Reads tasks, the calendar, inventory, routines and MCM risk records.</td><td class="example">"Which of my tasks are due in Project Week 54?"</td></tr>
 <tr><td><strong>Propose changes</strong></td><td>Suggests changes to tasks, milestones, calendar events, inventory, assignments and deployment dates. <strong>Nothing changes until you approve.</strong></td><td class="example">"Move the pump trial milestone to 3 December."</td></tr>
 <tr><td><strong>Explain and draft</strong></td><td>Summarises, rewrites, translates between English and Traditional Chinese, checks wording, and drafts emails or minutes.</td><td class="example">"Rewrite this paragraph for the client, more formally."</td></tr>
-<tr><td><strong>Mail</strong> (if your administrator turned it on)</td><td>Reads and searches the agent mailbox, and sends exact, reviewed emails to approved site addresses only.</td><td class="example">"Find last week's email about the crane inspection."</td></tr>
+<tr><td><strong>Mail through HAL</strong> (if your administrator turned it on)</td><td>Reads and searches HAL's mailbox, and emails people from hal@mail.local: it looks up their address, can add a link to a Mother folder or file, and shows you the exact email to approve in the chat. Only addresses on HAL's allowed list.</td><td class="example">"Email BMT02 through HAL that the hull survey in Reports/Vessel A is ready for review, with a link to the folder."</td></tr>
+<tr><td><strong>Project overview</strong></td><td>Lists overdue and due tasks, routines due, people arriving and leaving, and deliverables due, then offers follow-ups.</td><td class="example">"What needs my attention this week?"</td></tr>
 </table></div>
 
 <h3>Approving the Assistant's proposals</h3>
@@ -105,9 +106,10 @@
 
 <h3>Adding files to a chat</h3>
 <ol>
-<li>Open <span class="ui">Files and execution</span> and choose <span class="ui">Add a file to this session</span>.</li>
-<li>The file shows "Processing…", then "Ready — text read". You can now ask about it.</li>
-<li>If it shows Failed, press <span class="ui">Retry reading</span>. Very large Office files read better split into parts.</li>
+<li>Press <span class="ui">Attach files</span> next to <span class="ui">Send to Codex</span> and choose one or more files. (<span class="ui">Add a file to this session</span> under <span class="ui">Files and execution</span> does the same.)</li>
+<li>A document shows "Processing…", then "Ready — text read". You can now ask about it.</li>
+<li>A picture (PNG, JPEG or WebP) shows <strong>Image, ready for image edits</strong>. The Assistant can't look at it, but it can have it edited: say what to change, e.g. <span class="example">"Make the wall in photo.jpg light grey."</span></li>
+<li>If a document shows Failed, press <span class="ui">Retry reading</span>. Very large Office files read better split into parts.</li>
 </ol>
 <p>Files the Assistant makes are listed under <span class="ui">Downloads</span>. For spreadsheets, <span class="ui">Preview BCW records</span> shows what would be imported before anything changes.</p>
 
@@ -171,6 +173,7 @@
 <li>BCW reads each one and suggests its <strong>folder</strong>, <strong>document number</strong>, <strong>revision</strong>, <strong>title</strong> and, for a report, its <strong>subject</strong> folder. Each row shows how sure it is, why, and the exact name the file will get, e.g. <code>Library/06 Reports/Vessel A/RPT-0043_R00_Hull thickness survey.pdf</code>.</li>
 <li>Correct anything that's wrong by typing in the row. A document with no number printed on it gets the next free number, marked "New number issued by BCW". A new report subject shows <strong>new folder</strong>.</li>
 <li>Tick the rows and press <span class="ui">File selected</span>. This needs Library edit (ICPM or Senior Engineer). Anyone else can drop files and correct them; an editor then files them.</li>
+<li>A row with a problem (for example "Already in the library as …") is never filed. Remove it with the <span class="ui">Remove from list</span> link under the problem, or tick it and press <span class="ui">Remove from list</span>.</li>
 </ol>
 <p>BCW writes a new, correctly named copy into Mother's Library and reads it in straight away, so it is searchable at once. It never replaces an existing file:</p>
 <ul>
@@ -178,7 +181,7 @@
 <li>the same number and revision as an existing document is refused;</li>
 <li>a higher revision is filed next to the old one, which becomes superseded.</li>
 </ul>
-<p>Scanned files show <strong>Waiting for the Ascent</strong> while the Ascent is off and are read when it's back. You can also attach documents in the Assistant and say <span class="example">"Add these to the library."</span> It shows the same suggestions and asks you to approve the filing in the chat.</p>
+<p>Scanned files show <strong>Waiting for the Ascent</strong> while the Ascent is off and are read when it's back. A file read while the Ascent's document reader was unavailable says "read by the fallback reader"; press <span class="ui">Read again</span> once the Ascent is back (your corrections are kept). You can also attach documents in the Assistant and say <span class="example">"Add these to the library."</span> It shows the same suggestions and asks you to approve the filing in the chat.</p>
 
 <h3>Adding a document by hand</h3>
 <ol>
@@ -202,7 +205,7 @@
 <li>Open <span class="ui">Preliminary Review</span>, use <span class="ui">Find a report to review</span>, then <span class="ui">Find reports</span>.</li>
 <li>Press <span class="ui">Review this report</span>. The review runs in the background, typically for a minute or two, and the list updates by itself.</li>
 <li>Press <span class="ui">Open findings</span>. Each finding is labelled <em>Inconsistency</em>, <em>Missing content</em>, <em>Contradiction</em> or <em>For engineer attention</em>. It quotes the report passage and the reference passage, each with an <span class="ui">Open original</span> link.</li>
-<li>For each finding, add an <span class="ui">Engineer note</span> if useful, then press <span class="ui">Accept</span> or <span class="ui">Dismiss</span>. <span class="ui">Reopen</span> undoes a decision.</li>
+<li>For each finding, add an <span class="ui">Engineer note</span> if useful, then press <span class="ui">Accept</span> or <span class="ui">Dismiss</span>. <span class="ui">Reopen</span> undoes a decision. Decided findings are hidden; tick <span class="ui">Show accepted and dismissed findings</span> to see them again.</li>
 </ol>
 <div class="box"><p>A review with no findings is <strong>not</strong> an approval. It means the AI found nothing to flag. The engineer's own review still decides.</p></div>
 
@@ -211,6 +214,7 @@
 <p><span class="ui">Project → Tasks</span> shows the project's tasks and milestones, which live in OpenProject.</p>
 <ul>
 <li>Filter by <span class="ui">Work-package type</span> (All, Tasks, Milestones) or use <span class="ui">Search tasks…</span>.</li>
+<li>Finished work (Closed, Done, Rejected and so on) is hidden. To see it, choose <span class="ui">Finished</span>, <span class="ui">All statuses</span> or a status by name under <span class="ui">Status</span>. Today's priorities never list finished tasks.</li>
 <li><span class="ui">New task</span> and <span class="ui">New milestone</span> create items. Open an item to <span class="ui">Edit</span> it, <span class="ui">Prioritize</span> it or open it in <span class="ui">OpenProject ↗</span>.</li>
 <li>Saving sends the change to OpenProject. If someone else changed the task meanwhile, the save is refused. Reopen it and make your change again.</li>
 </ul>
@@ -246,7 +250,7 @@
 </ul>
 <div class="box"><p>BCW meetings do <strong>not</strong> send invitations. Tell attendees yourself, or use mail.</p></div>
 <h3>Routines</h3>
-<p><span class="ui">Schedule → Routines</span> holds your repeating jobs, such as a daily check or a weekly return.</p>
+<p><span class="ui">Schedule → Routines</span> holds your repeating jobs, such as a daily check or a weekly return. A routine whose schedule has ended is hidden; tick <span class="ui">Show finished schedules</span> to see it.</p>
 <ul>
 <li><span class="ui">New routine</span>: give it a title, choose how it repeats (every day, weekdays, selected weekdays or monthly), and set a due time and a reminder.</li>
 <li>Each routine has <span class="ui">Done</span>, <span class="ui">Skip</span>, <span class="ui">Snooze 1 hour</span>, <span class="ui">Pause</span>/<span class="ui">Resume</span>, <span class="ui">Edit</span> and <span class="ui">Delete routine</span>.</li>
@@ -314,12 +318,12 @@
 <div class="wrap"><table>
 <tr><th>You see…</th><th>What it means / what to do</th></tr>
 <tr><td>"AI is not configured yet", or <span class="ui">New session</span> is greyed out</td><td>The Assistant isn't connected to the Ascent. Tell the ICPM.</td></tr>
-<tr><td>The Assistant is slow or seems stuck</td><td>Two others may already be using it; yours is next. If someone switched AI models, the first answer can take up to 3 minutes. Use <span class="ui">Interrupt</span> if it's clearly going nowhere.</td></tr>
-<tr><td>An answer fails in a very long chat</td><td>Ask again, or start a <span class="ui">New session</span> and summarise what you need.</td></tr>
+<tr><td>The Assistant is slow or seems stuck</td><td>The Assistant answers two people at once; if two others are already using it, yours is next. If someone switched AI models, the first answer can take up to 3 minutes. Use <span class="ui">Interrupt</span> if it's clearly going nowhere.</td></tr>
+<tr><td>"The model took too long to answer"</td><td>Long chats get slower. Start a <span class="ui">New session</span> for new work and summarise what you need; the old chat is kept. BCW waits as long as the Assistant is making progress, but gives up after 10 minutes with none, or 30 minutes in all.</td></tr>
 <tr><td>Image says it is waiting</td><td>It is queued, normally for about a minute. If it stays queued much longer, tell the ICPM: the Ascent may be busy or its image service down.</td></tr>
 <tr><td>"You already have five image jobs waiting"</td><td>Let some finish before asking for more.</td></tr>
 <tr><td>A notice that chat is paused while images are made</td><td>The ICPM has turned on image pausing. Answers resume in about 3 minutes, and anything you send meanwhile is answered afterwards.</td></tr>
-<tr><td>Attached file stays at "Processing…" or Failed</td><td>Wait a moment, then press <span class="ui">Retry reading</span>. Split very large files.</td></tr>
+<tr><td>Attached document stays at "Processing…" or Failed</td><td>Wait a moment, then press <span class="ui">Retry reading</span>. Split very large files. Pictures don't need reading: they show "Image, ready for image edits".</td></tr>
 <tr><td>A new Library document doesn't appear</td><td>Wait up to 15 minutes or ask a Library editor to <span class="ui">Scan now</span>. Check the file name (<code>DocNo_Rev_Title</code>) and the folder. Scanned files take longer.</td></tr>
 <tr><td>The Assistant ignores a procedure you know exists</td><td>It is probably still awaiting approval. Ask a Library editor.</td></tr>
 <tr><td>Search shows a "words only" notice</td><td>Smart search is unavailable for now. Results still work. Tell the ICPM if it lasts.</td></tr>

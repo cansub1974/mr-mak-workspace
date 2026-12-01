@@ -1,5 +1,5 @@
 OPENCODE FOR HAL3000 (ASCENT GX10, OFFLINE)
-Prepared 22 November 2026, Desktop app and ComfyUI added 27 November 2026. OpenCode 1.19.6.
+Prepared 22 November 2026, Desktop app and ComfyUI added 27 November 2026, lean settings 1 December 2026. OpenCode 1.19.6.
 
 WHAT IT INSTALLS (no administrator rights, no internet)
 - The OpenCode Desktop app (the full windowed app, "OpenCode" in the Start menu and on the desktop) and the terminal version
@@ -10,6 +10,11 @@ WHAT IT INSTALLS (no administrator rights, no internet)
   installed and open, see below)
   and ComfyUI (makes images and runs workflows on the Ascent's ComfyUI at :8188; installing nodes, downloading models,
   updating or starting a ComfyUI, and paid cloud models are switched off).
+- A new chat is lean: OpenCode's own tools and 12 development skills, about 10,000 tokens (it was about 50,000).
+  MCP tools and all 76 skills are in three agents, picked in OpenCode's agent picker (Tab in the terminal version):
+  browser (Playwright), cad (Blender and FreeCAD) or images (ComfyUI). Build, the default, has none of them.
+- /rampup: type it in a new chat in C:\OpenCode\bcw to start BCW development. It runs git status and log and reads
+  CONTEXT.md, GLOSSARY.md and docs\WORK-SYNC.md only, then asks what to work on.
 - 76 skills: the Matt Pocock set, Superpowers, skill-creator, frontend-design, bcw-plow, and the 3D/Blender skills.
 - Private Git, Node and Python, so nothing else on HAL3000 is changed.
 - BCW code from Gitea on the Ascent into C:\OpenCode\bcw (Gitea account "opencode", write access to bcw only).
@@ -27,10 +32,13 @@ INSTALL
 4. Open "OpenCode" (the Desktop app) from the Start menu or the desktop, choose Open project and pick C:\OpenCode or C:\OpenCode\bcw.
    Or open "OpenCode (Ascent)" for the terminal version. The terminal version starts in C:\OpenCode. In a terminal, "opencode-ascent C:\OpenCode\bcw" starts it in the BCW code.
 Re-running the .bat is safe: it refreshes the program and settings and keeps C:\OpenCode and your sessions.
+ALREADY INSTALLED? Close OpenCode and run LEAN-OPENCODE.bat instead: it applies the lean settings, fewer approvals and
+/rampup to the existing install in a few seconds, and keeps the old settings as opencode.json.bak-<date>.
 If the Ascent was not reachable, the Gitea step is skipped with a message; re-run the .bat later.
 
 SAFETY RULES BUILT IN
-- OpenCode asks before every file change and every command, except plain read-only checks (git status/log/diff, ls, cat, grep, docker ps/logs/inspect, ipconfig, ping).
+- File edits, commands and reading outside the work folder run without asking. OpenCode still asks before reading .env
+  files and when it repeats the same action three times in a row. Web fetches are off (no internet at work).
 - Blocked outright: deleting folders, stopping/removing/restarting Docker containers or volumes, docker compose up/down,
   force-push, branch deletion, git reset --hard, git clean, shutdown/restart, stopping services, editing anything under Documents\BCW.
 - Its rules file (%USERPROFILE%\.config\opencode\AGENTS.md) tells it the live BCW is read-only: it diagnoses and proposes, you apply fixes.
@@ -39,12 +47,12 @@ SAFETY RULES BUILT IN
 
 BLENDER
 - Install it from Blender-HAL3000\INSTALL-BLENDER.bat on this USB (after this OpenCode install). It enables the add-on and
-  starts its server with Blender automatically. Then open Blender and ask OpenCode to describe the scene.
+  starts its server with Blender automatically. Then open Blender, pick the cad agent and ask OpenCode to describe the scene.
 - Poly Haven, Sketchfab and 3D generation need internet and do not work at work; scripting Blender does.
 
 FREECAD
 - Install it from FreeCAD-HAL3000\INSTALL-FREECAD.bat on this USB. It adds the MCP add-on and starts its server with
-  FreeCAD automatically. Open FreeCAD, then ask OpenCode to model something. See FreeCAD-HAL3000\README.txt.
+  FreeCAD automatically. Open FreeCAD, pick the cad agent, then ask OpenCode to model something. See FreeCAD-HAL3000\README.txt.
 
 BCW CODE AT WORK
 - C:\OpenCode\bcw is a copy of Gitea's bcw (branch release/0.17). Read its AGENTS.md and docs\WORK-SYNC.md.

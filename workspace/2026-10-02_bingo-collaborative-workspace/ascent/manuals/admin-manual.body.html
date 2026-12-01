@@ -1,5 +1,5 @@
 <h1>BCW and the Ascent: Administrator Manual</h1>
-<p class="subtitle">Bingo Collaborative Workspace V0.18, the Ascent GX10 AI server and the HAL3000 tools. For the ICPM and whoever looks after the system. November 2026.</p>
+<p class="subtitle">Bingo Collaborative Workspace V0.20, the Ascent GX10 AI server and the HAL3000 tools. For the ICPM and whoever looks after the system. November 2026.</p>
 <div class="box"><p>This manual explains what the system can do and how to run it day to day. It is written for administrators, not programmers. Everyday features (the Assistant, Library search, calendar, reporting) are explained in the <strong>User Manual</strong>; this manual covers setting up, looking after and fixing the system.</p></div>
 <!--TOC-->
 
@@ -121,7 +121,7 @@
 <tr><td><code>gpt-oss-120b</code></td><td>Fallback.</td><td>Text only.</td></tr>
 <tr><td><code>qwen3.8-27b</code></td><td>Spare.</td><td>Slow (about 7 words a second).</td></tr>
 </table></div>
-<p>After using a fallback, switch BCW back to <code>inkling-2-mini</code>, and untick the image pause again if you ticked it for Flash-Next. If you leave <span class="ui">BCW conversation context tokens</span> blank, BCW adjusts to each model's limit by itself.</p>
+<p>After using a fallback, switch BCW back to <code>inkling-2-mini</code>, and untick the image pause again if you ticked it for Flash-Next. If you leave <span class="ui">BCW conversation context tokens</span> blank, BCW uses up to 131,072 tokens, or less if the model allows less.</p>
 
 <h3>Managing the Ascent</h3>
 <p>Day-to-day management needs no login. If a service is down, you can restart it from HAL3000:</p>
@@ -171,7 +171,7 @@
 <li>Sign in as an ICPM. Open <span class="ui">Tools → Admin → Model server</span> and press <span class="ui">Edit</span>.</li>
 <li><span class="ui">Model server URL</span>: <code>http://192.168.2.45:8080/v1</code></li>
 <li>Press <span class="ui">Load available models</span> and choose <code>inkling-2-mini</code> as the <span class="ui">Chat model</span>.</li>
-<li>Leave <span class="ui">BCW conversation context tokens</span> blank (it then uses the full 262,144). Leave <span class="ui">Temperature</span>, <span class="ui">Top-p</span>, <span class="ui">Maximum output tokens</span> and <span class="ui">Thinking</span> at their defaults.</li>
+<li>Leave <span class="ui">BCW conversation context tokens</span> blank, or set it to 131072. Inkling's two conversations share one pool of 262,144 tokens, so BCW uses half; longer chats also get slow. (Before V0.19 a blank field meant the full 262,144; if it shows 262144, set 131072.) At 131072 the Assistant answers two people at once; with more, one at a time. After changing it, or after an update, press <span class="ui">Save model settings</span>: the notice says how many people the Assistant answers at once. Leave <span class="ui">Temperature</span>, <span class="ui">Top-p</span>, <span class="ui">Maximum output tokens</span> and <span class="ui">Thinking</span> at their defaults.</li>
 <li>Press <span class="ui">Save model settings</span>, then <span class="ui">Check BCW compatibility</span>. It runs a safe test with made-up data and should pass.</li>
 </ol>
 <p>Model settings can't be changed while anyone's Assistant is working. Try again when it is quiet. The same panel also appears under <span class="ui">Daily Brief → Agent settings → Local model configuration</span>.</p>
@@ -277,7 +277,7 @@
 <div class="wrap"><table>
 <tr><th>Tab</th><th>What you do there</th></tr>
 <tr><td>Search · Preliminary Review</td><td>Everyday use (see the User Manual).</td></tr>
-<tr><td>Add documents</td><td>Drop files; BCW suggests folder, number, revision, title and subject, and shows the exact name. Correct, tick and <span class="ui">File selected</span>. It writes a new file into Mother's Library (never replacing one) and reads it in at once. Anyone can drop and correct; filing needs Library edit.</td></tr>
+<tr><td>Add documents</td><td>Drop files; BCW suggests folder, number, revision, title and subject, and shows the exact name. Correct, tick and <span class="ui">File selected</span>. It writes a new file into Mother's Library (never replacing one) and reads it in at once. Anyone can drop and correct; filing needs Library edit. Rows with a problem (e.g. already in the library) are never filed: <span class="ui">Remove from list</span> clears them. A file read without Docling has <span class="ui">Read again</span>.</td></tr>
 <tr><td>Waiting for approval</td><td>Approve or reject standards, specifications and procedures. Only approved ones reach the Assistant and Preliminary Review.</td></tr>
 <tr><td>Uncertain</td><td>Fix names or folders, or resolve duplicates, then <span class="ui">Scan now</span>.</td></tr>
 <tr><td>Superseded</td><td>Older revisions, for reference.</td></tr>
@@ -340,7 +340,7 @@
 <ol>
 <li>Pick a quiet time. Take a backup.</li>
 <li>Ask users to finish and save their work.</li>
-<li>Plug in the update USB and run <code>UPDATE-BCW-V0.18.bat</code> (or the batch file for the newest version) at its root. It checks the kit and opens Maintenance.</li>
+<li>Plug in the update USB and run <code>UPDATE-BCW-V0.20.bat</code> (or the batch file for the newest version) at its root. It checks the kit and opens Maintenance.</li>
 <li>Choose <span class="ui">Update</span>, the existing installation and the release folder on the USB. <strong>Never choose Install over an existing system.</strong></li>
 <li>Press <span class="ui">Check / Preview</span>. Confirm the versions, the data location and that a backup will be taken.</li>
 <li>Press <span class="ui">Run selected action</span>. It copies and checks the new release, backs up, upgrades the data and restarts the services.</li>
@@ -372,7 +372,7 @@
 </ol>
 <p>Editing from BCW also needs <span class="ui">Allow editing according to role permissions</span>.</p>
 <h3>Mail and the Daily Brief</h3>
-<p><span class="ui">Daily Brief → Agent settings</span> holds the agent mailbox and the list of approved recipients (up to ten <code>mail.local</code> addresses).</p>
+<p><span class="ui">Daily Brief → Agent settings</span> holds HAL's mailbox (hal@mail.local) and the list of approved recipients (up to ten <code>mail.local</code> addresses). The Daily Brief and the Assistant's "email through HAL" use the same settings. For someone to ask the Assistant to email through HAL, tick their account under <span class="ui">Authorized BCW accounts</span>; HAL only emails addresses on the <span class="ui">Internal recipient allowlist</span> (for example bmt01@mail.local to bmt08@mail.local). Every email is approved in the chat by the person who asked.</p>
 <ol>
 <li>Press <span class="ui">Review mail settings</span>, then <span class="ui">Approve these mail settings</span>.</li>
 <li>Test with <span class="ui">Test saved mail connection · no send</span>.</li>
@@ -404,8 +404,10 @@
 </ol>
 <p>It all happens in one save, or not at all. If you moved yourself, sign out and sign in as the new position. If the new password couldn't be set, the move still stands and the account stays usable: set the password again under <span class="ui">Admin → Users</span>.</p>
 <p>To change only a cubicle or other items, use <span class="ui">Manage deployment</span> and leave the BMT position unchanged.</p>
+<h3>Who sits where</h3>
+<p><span class="ui">Resources → Personnel → Active personnel</span> starts with the office's cubicles laid out as they are (7, 5 | 3, 1 on top; 8, 6 | 4, 2 below). Each shows the person's photo, name, BMT position, roles, CSBC SharePoint account and departure date. Select a cubicle to open that person's window; an empty cubicle opens the cubicle's record. The SharePoint account is any account under <span class="ui">Resources → Accounts</span> whose system or label contains "SharePoint" or "CSBC", issued to the person or linked to their laptop or cubicle.</p>
 <h3>Ending a deployment</h3>
-<p>On the person's Active deployment press <span class="ui">Confirm departure</span>. It releases the laptop, cubicle and everything else issued to them, marks the deployment Completed and leaves the position empty. The position keeps its roles.</p>
+<p>Open the person (a cubicle or their card) and press <span class="ui">End deployment</span>. BCW lists everything issued or reserved to them; <span class="ui">End deployment and return all</span> then ends the deployment, records today as the departure date (an earlier recorded date is kept) and returns it all in one step. The position becomes empty and keeps its roles and password for the next person. Installed equipment stays in the cubicle or apartment. <span class="ui">Confirm departure</span> under <span class="ui">Current and planned deployments</span> still works the same way without changing the date.</p>
 <div class="box warn"><p><strong>BCW keeps an administrator.</strong> A departure, transfer or move that would leave no ICPM on an account someone signs in to is refused: <em>"This departure would leave no enabled ICPM that anyone signs in as"</em>. Give ICPM to another occupied position first. Don't use Transfer on a laptop to move a person: it gives them the other position's roles, not their own. Use Move position.</p>
 <p><strong>Always keep ICPM on at least two accounts people actually sign in to.</strong></p></div>
 
@@ -453,7 +455,7 @@
 <p><strong>Taking work fixes home:</strong></p>
 <ol>
 <li>Plug the Transcend into the Ascent.</li>
-<li>Run the export command in <code>BCW-V0.18-WORK-UPGRADE.txt</code>, under <em>Development at work</em>.</li>
+<li>Run the export command in <code>BCW-V0.20-WORK-UPGRADE.txt</code>, under <em>Development at work</em>.</li>
 <li>Eject the drive safely.</li>
 <li>At home, the fixes are merged with the main code.</li>
 </ol>
@@ -468,6 +470,8 @@
 <tr><td>Answers suddenly take about 3 minutes</td><td>The Ascent is swapping models (someone chose another model, perhaps in OpenCode)</td><td>Make sure BCW and OpenCode both use <code>inkling-2-mini</code>.</td></tr>
 <tr><td>Library search shows "words only"</td><td>Library search service down</td><td>Check the retrieval address; restart <code>llama-retrieval</code>.</td></tr>
 <tr><td>Scanned documents never become searchable</td><td>Docling down, or the file is over 50 MB</td><td>Restart Docling, then <span class="ui">Failed reads → Read again</span>.</td></tr>
+<tr><td>Assistant: "The model took too long to answer"</td><td>A long chat: no progress from the Ascent for 10 minutes, or 30 minutes in all. The Ascent's log shows "Failed to read connection".</td><td>Start a new chat for new work. Check the conversation context is 131072 or less (Model server settings). Avoid long OpenCode sessions during heavy Assistant use.</td></tr>
+<tr><td>Add documents says "read by the fallback reader"</td><td>Docling was down when the file was read</td><td>Check Docling (<code>sudo docker ps -a --filter name=docling</code>; start it with <code>sudo docker start docling</code>), then press <span class="ui">Read again</span> on the row.</td></tr>
 <tr><td>Images stay queued</td><td>ComfyUI down, or the Ascent kept busy by OpenCode or Codex</td><td>Check the ComfyUI address; restart <code>comfyui</code>; pause long coding jobs.</td></tr>
 <tr><td>Chat errors while images run</td><td>Memory full (Flash-Next in use)</td><td>Switch back to Inkling, or tick <span class="ui">Pause chat while images are made</span>.</td></tr>
 <tr><td>Library badge red / "unreachable"</td><td>The Library database on HAL3000 isn't answering</td><td>Restart BCW; if it persists, check Site overview.</td></tr>
@@ -503,9 +507,11 @@
 <div class="wrap"><table>
 <tr><th>Item</th><th>Purpose</th></tr>
 <tr><td><code>Manuals</code></td><td>This manual and the User Manual (HTML and PDF).</td></tr>
-<tr><td><code>BCW-V0.18-WORK-UPGRADE.txt</code></td><td>Step-by-step: what's new and how to update HAL3000 from V0.17 to V0.18.</td></tr>
-<tr><td><code>UPDATE-BCW-V0.18.bat</code> and <code>BCW-V0.18\BCW-release</code></td><td>The checked V0.18 update kit.</td></tr>
-<tr><td><code>BCW-V0.18\Development</code></td><td>The latest code bundle and the code-sync rules.</td></tr>
+<tr><td><code>BCW-V0.20-WORK-UPGRADE.txt</code></td><td>Step-by-step: what's new and how to update HAL3000 to V0.20 (from V0.18 or V0.19).</td></tr>
+<tr><td><code>UPDATE-BCW-V0.20.bat</code> and <code>BCW-V0.20\BCW-release</code></td><td>The checked V0.20 update kit.</td></tr>
+<tr><td><code>BCW-V0.20\Development</code></td><td>The latest code bundle and the code-sync rules.</td></tr>
+<tr><td><code>BCW-V0.19</code>, <code>BCW-V0.18</code> and their files</td><td>Earlier releases.</td></tr>
+<tr><td><code>OpenCode-HAL3000\LEAN-OPENCODE.bat</code></td><td>Makes an installed OpenCode lean (MCP tools in agents), with fewer approvals and <code>/rampup</code>. Close OpenCode first.</td></tr>
 <tr><td><code>BCW-V0.17</code> and the V0.17 files</td><td>The previous release (connecting the Ascent is described in <code>BCW-V0.17-WORK-UPGRADE.txt</code>).</td></tr>
 <tr><td><code>OpenCode-HAL3000</code>, <code>Blender-HAL3000</code>, <code>GIMP-HAL3000</code>, <code>Tools-HAL3000</code></td><td>The HAL3000 tools (section 9).</td></tr>
 <tr><td><code>BCW-V0.16</code> and the V0.16 files</td><td>The previous release, kept for reference.</td></tr>
