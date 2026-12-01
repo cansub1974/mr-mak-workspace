@@ -9,6 +9,7 @@
 .claude/settings.local.json
 .codex/auth.json
 .mrmak/
+.runtime/
 
 # Dependencies and builds
 node_modules/
@@ -36,8 +37,15 @@ projects/.whispers-incomplete-clone/
 **/upload.json
 **/*.blend1
 
+# Local Hotel Eden OPT01 assets, engine cache and review media junction
+/artifacts/hotel-eden-optimization_OPT01/
+/workspace/2026-09-27_whispers/review-media/optimization-opt01/
+
 # Editor and operating-system files
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Live home BCW installation (private records, keys, runtime state)
+/projects/bingo-collaborative-workspace/

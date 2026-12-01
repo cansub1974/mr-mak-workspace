@@ -178,7 +178,9 @@ elif STAGE == "chair":
         c.set_static_mesh(meshes[n][0])
         for i, m in enumerate(meshes[n][1]):
             c.set_material(i, m)
-        c.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=-90.0))     # FUR-108 faces its local +Y
+        # FUR-108's seat faces +39 degrees in its own frame (13 Nov, measured: mirror axis 39.0, backrest -140; the approved
+        # BP_SwivelChair has it at 0). The -90 first used here ("faces its local +Y") docked the seat 51 degrees off the desk.
+        c.set_editor_property("relative_rotation", unreal.Rotator(roll=0, pitch=0, yaw=-39.0))
     ch.swivel.set_editor_property("relative_location", unreal.Vector(0, 0, SWIVEL_Z))
     ch.set_editor_property("RestYawDegrees", REST_YAW); ch.set_editor_property("RestRollOutCm", REST_ROLL)
     ch.rerun_construction_scripts() if hasattr(ch, "rerun_construction_scripts") else None

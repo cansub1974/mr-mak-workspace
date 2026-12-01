@@ -1080,8 +1080,8 @@
    "group": "MO01",
    "dest": "/Game/Whispers/Presentation/Environment/HotelEden/MO01/Meshes",
    "file": "meshes/SM_MO01_Sheer.fbx",
-   "note": "13 Nov 2026: kept behind the side curtains (fix_sheer_mo01.py)",
-   "fingerprint": "f376db1f8c16c130b1d91fa9f807b2d1ba3af97a6e268b3d5c3a08a8e8f58809",
+   "note": "13 Nov 2026: kept behind the side curtains, in depth and at the sides (fix_sheer_mo01.py)",
+   "fingerprint": "ec566e88ccf43949f69391dafc0d9d0fc5ab4e7139db707c27e89e205245fddb",
    "triangles": 1900,
    "vertices": 1020,
    "uv_layers": [
@@ -1100,17 +1100,17 @@
    "degenerate_triangles": 0,
    "bounds_cm_ue": [
     [
-     -131.54027462005615,
-     -30.89510202407837,
+     -104.53512668609619,
+     -30.575251579284668,
      3.215465322136879
     ],
     [
-     128.4151315689087,
-     -7.249145209789276,
+     104.22042608261108,
+     -1.9999999552965164,
      370.5437660217285
     ]
    ],
-   "fbx_bytes": 320124
+   "fbx_bytes": 320844
   },
   "SM_MO01_Swag_E": {
    "id": "SM_MO01_Swag_E",

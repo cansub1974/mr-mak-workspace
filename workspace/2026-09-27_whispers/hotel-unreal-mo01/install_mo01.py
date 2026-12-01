@@ -643,7 +643,8 @@ def place_fire(rec):
 
 
 # light zone: the office as its own zone (as the LM01 lit rooms and EC01), replacing LM01's generic room lamp and box here
-ZBOX = (1710, 2570, 30, 670, 905, 1315)              # the room's interior, LM01's Level 3 room band
+ZBOX = (1710, 2570, 30, 670, 905, 1315)              # the room's interior, LM01's Level 3 room band (the look volume)
+ZONE_BOX = (1710, 2615, -15, 670, 905, 1315)         # the zone: plus the window reveals, where the four fills stand (zone_mo01_fix.py, 13 Nov)
 LM01_RETIRE = ("LM01_RoomLamp_Level3Rooms_Lamp_04", "LM01_Zone_Level3Rooms_Lamp_04")
 
 
@@ -674,7 +675,7 @@ def place_zone(rec):
         assert es.destroy_actor(by_label(label)), label
     vcls = unreal.load_class(None, "/Script/WhispersLighting.WhispersLightZoneVolume")
     pcls = unreal.load_class(None, "/Script/WhispersLighting.WhispersLightPortalActor")
-    x0, x1, y0, y1, z0, z1 = ZBOX
+    x0, x1, y0, y1, z0, z1 = ZONE_BOX
     name = "MO01_Zone_MeredithOffice"; assert by_label(name) is None, name
     c = ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); e = ((x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2)
     v = es.spawn_actor_from_class(vcls, unreal.Vector(*c), unreal.Rotator(0, 0, 0)); v.set_actor_label(name)

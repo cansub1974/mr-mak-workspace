@@ -8,4 +8,4 @@ This is a starting point. Replace it with your preferences when you are ready.
 - Changes: keep revisions together and record what was checked.
 - Permissions: choose the level appropriate for each task; do not infer a personal
   preference for bypassing approvals from the examples.
-- Restarts: ask before interrupting a running application or agent chat.
+- Restarts: the owner authorizes application restarts for this workspace when deploying requested changes. Roll changes into the current BCW so they can be tested. Preserve active agent chats and unrelated applications.

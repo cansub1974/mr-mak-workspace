@@ -221,6 +221,12 @@ Owner: "The sage curtains should not have the white translucent curtains clippin
 - **Checked:** captures `UE_MO01_Curtains_*.png` (Play, test slot).
 - **Left as found:** a tiny bright fleck low on one north curtain is a gap in the curtain's own folds.
 - **Lesson:** a vertex-neighbourhood test against a coarse game mesh misses rows. Ray-cast the faces.
+- **Sides (later on 13 Nov, found building Meredith's bedroom MB01, whose two lake windows share this sheer):** below
+  2.4 m the sheer's free hem also flared sideways, up to 0.23 m beyond the curtains' outer edges, a white skirt outside
+  them. `fix_sheer_mo01.py` now gathers the sides in behind each curtain first (3 cm inside its outer edge; the outermost
+  8 cm of fabric takes the compression smoothly, nothing between the curtains moves), then applies the depth rule. MS02
+  saved; `sheer_fix_ue.py` reimported `SM_MO01_Sheer` (bounds error 0 cm, 1900 triangles, 3 UVs, nothing left dirty);
+  checked in the editor (`captures/UE_MO01_Sheers_Sides_editor.png`). The sheer is now shared by six windows.
 
 ## Found, not changed
 
@@ -254,3 +260,38 @@ Owner: "The sage curtains should not have the white translucent curtains clippin
 - **Bake names must not reuse a source map's name:** the sheer's fold bake overwrote its tiling weave and nothing
   failed.
 - **FBX drops unused material slots:** check slot mapping against the slots that have triangles.
+
+## Fixes after the owner's review (13 Nov, evening)
+
+Owner: "Remove the grey blocks and fix the office portraits." "The rug in the office is fucked up." "When I talk to Meredith, her
+head tilts back and to the side." "Her chair is not straight with the desk when she sits in it."
+
+- **Script:** `fix_office_1113.py plan | streaming | e2k | verify` (state `review-media/hotel-unreal-mo01/Fix_Office_1113.json`).
+  Play loop: `pie_meredith_seat.py` (smoke slot; `state` rows carry `chair_square` and `head_level` verdicts) in
+  `PIE_Meredith_Seat.jsonl`. Captures and the owner's screenshots: `review-media/hotel-unreal-mo01/fix_1113/`.
+- **Rug and portraits (texture streaming):** with no built material streaming data the streamer sizes every texture by
+  UV channel 0 (`UVT`, the fine weave UV, 3-17 cm per unit). The canvases and the rug sample BaseColor on `UV0_Bake`
+  (149-433 cm per unit), so the streamer asked for 64 x 64 of the 2K portrait atlas (`InvestigateTexture`). Their channel-0
+  density is overridden with channel 1's (`bOverrideDensities`); channel 0 samples no texture on them. As MB01.
+- **Chair:** FUR-108's seat mesh faces +39 degrees in its own frame (its mirror axis; backrest at -140; the approved
+  `BP_SwivelChair` has it at 0). `desk_chair_e2k.py` mounted it at -90 ("faces its local +Y"), so the docked seat sat 51
+  degrees off the desk and the empty rest pose showed about 19 degrees, not 70. Seat and base now at -39 in the swivel
+  (and in `desk_chair_e2k.py`). Measured in Play: seat front 0.0 degrees to the desk while she works.
+- **Head (C++, WhispersBody/WhispersGaze):** seated in the swivel chair her capsule keeps the yaw she sat at (70) while
+  her pose root follows the docked overlay (0). The gaze measured the seated conversation from `ConversationSeatYaw` (the
+  Use transform: the rest yaw), and `AnimNode_WhispersGaze` pitched about the mesh's +X; together the pitch became a roll.
+  - `UWhispersBodyComponent::SeatConversationYawOffset` now returns the seated root's yaw (the overlay a presentation
+    rides, else the selected Use), through any seated loop.
+  - `FWhispersGazeFrame::BodyYaw` carries it, and `FAnimNode_WhispersGaze::ApplyTurns` pitches about the body's side axis.
+  - Test `Whispers.Gaze.SeatedPitchAxis` (new) and `Whispers.Gaze.FinalArbitration` pass. In Play: eye-line roll 56.3 ->
+    -0.7 degrees, neck tilt 44 -> 11, commanded head pitch 65 (its limit) -> 0; she turns 28 degrees to the lens.
+  - Built with the editor closed: `Build.bat WhispersEditor Win64 Development -WaitMutex -NoHotReloadFromIDE` (PowerShell;
+    Git Bash breaks the spaced path).
+- **Then fixed (owner: "Fix both of those too"):**
+  - **Window fills' zone:** they stood in the window reveals, outside `MO01_Zone_MeredithOffice`, and resolved to
+    Level3Passages. The box is widened into the reveals (x 1710-2615, y -15-670; `zone_mo01_fix.py`, `ZONE_BOX` in
+    `install_mo01.py`); all eight office lights and every standing point resolve to the office; no zone warning in Play.
+  - **NPCs not redrawn:** a remembered place that can never be drawn (outside the room, no floor, off the navmesh) blocked
+    every spawn; it is now dropped for the room's anchors (C++, population). See `../npc-redraw-pd01/README.md`. Meredith's
+    own case depended on where the player stood: from the corridor she is drawn.
+  - **Seen, not changed:** the staff bedrooms' table lamps (`Staff.S01-S08.TableLamp.01`) log the same zone warning.

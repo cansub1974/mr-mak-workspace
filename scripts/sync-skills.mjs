@@ -27,6 +27,17 @@ async function visit(relative = '') {
   }
 }
 await visit();
+// BCW's scoped agent loads this trusted procedure directly. Keep the offline
+// package identical to the maintained Workspace skill as well as Claude's copy.
+const plowRelative = 'bcw-plow/SKILL.md';
+const plowFrom = path.join(source, plowRelative);
+const plowTo = path.join(root, 'projects/bingo-collaborative-workspace/v2/bcw_desktop/skills', plowRelative);
+const plowSource = await readFile(plowFrom);
+const plowPackage = await readFile(plowTo).catch(() => null);
+if (!plowPackage || !plowSource.equals(plowPackage)) {
+  if (check) differences.push('BCW packaged ' + plowRelative);
+  else { await mkdir(path.dirname(plowTo), { recursive: true }); await copyFile(plowFrom, plowTo); }
+}
 if (differences.length) {
   console.error(`Claude skills differ in ${differences.length} files. Run npm run skills:sync after editing .agents/skills, or move intended Claude edits into that source first.`);
   process.exitCode = 1;

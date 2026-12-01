@@ -5,6 +5,9 @@ description: Create or apply material maps and bake a textured high-poly mesh on
 
 # Materials and game bake-down
 
+For game assets, follow the material selection, shared-atlas, texture-size and
+UV requirements in [Game Asset Production Rules](../blender-hard-surface-modeling/SKILL.md#game-asset-production-rules).
+
 Identify the requested operation: generate material maps, retexture an existing
 mesh, or optimize a textured high-poly for a game. These are different tasks.
 Keep supplied geometry when only a material change was requested.

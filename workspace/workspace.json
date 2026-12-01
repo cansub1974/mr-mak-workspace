@@ -1,6 +1,856 @@
 {
   "entities": [
     {
+      "id": "whispers-agent-results",
+      "title": "Whispers studio - agent results",
+      "description": "One tab per GitHub issue the agent studio works on: each specialist hand-off, verification verdict, blocker and escalation, with its evidence media. Newest first.",
+      "type": "group",
+      "category": "dev",
+      "created": "2026-10-25",
+      "updated": "2026-12-01",
+      "folder": "2026-10-25_whispers-agent-results",
+      "steps": [
+        {
+          "name": "#315 Hotel Wi-Fi: Meredith gives Jay the password on his first day; t…",
+          "path": "issue-315.md"
+        },
+        {
+          "name": "#314 The phone shell: P raises it in Jay's hand, a live screen, home…",
+          "path": "issue-314.md"
+        },
+        {
+          "name": "#313 Jay's phone model (PH01) verified - verified - done",
+          "path": "issue-313.md"
+        },
+        {
+          "name": "#312 Hotel upgrades, first one: propose, fund and install the automat…",
+          "path": "issue-312.md"
+        },
+        {
+          "name": "#311 Automatic change-over controller and Generator 1 auto-start pane…",
+          "path": "issue-311.md"
+        },
+        {
+          "name": "#310 Meredith's judgement: a daily account of Jay's work to the Mind,…",
+          "path": "issue-310.md"
+        },
+        {
+          "name": "#309 Temporary fixes: patch it now for free, it fails again within da…",
+          "path": "issue-309.md"
+        },
+        {
+          "name": "#308 Part grades: heavy-duty parts cost three times as much and make…",
+          "path": "issue-308.md"
+        },
+        {
+          "name": "#307 Asking Meredith: requisitions to her desk tray, petty cash, orde…",
+          "path": "issue-307.md"
+        },
+        {
+          "name": "#306 Meredith's trust steps: how much of the money she lets Jay run -…",
+          "path": "issue-306.md"
+        },
+        {
+          "name": "#305 The money: the maintenance budget, the fuel account, savings, an…",
+          "path": "issue-305.md"
+        },
+        {
+          "name": "#304 The hotel's reputation: a hidden daily score from how the hotel…",
+          "path": "issue-304.md"
+        },
+        {
+          "name": "#303 Engineer's manual gas and kitchen sheet: the last sheet - verifi…",
+          "path": "issue-303.md"
+        },
+        {
+          "name": "#302 Gas in Unreal: import GS01, the meter and main in the basement,…",
+          "path": "issue-302.md"
+        },
+        {
+          "name": "#301 Gas models: the meter, main valve, kitchen cock, supply joints,…",
+          "path": "issue-301.md"
+        },
+        {
+          "name": "#300 Laundry machine faults: a washer door seal, a worn drum bearing,…",
+          "path": "issue-300.md"
+        },
+        {
+          "name": "#299 Kitchen appliance faults: combi oven element, dish station pump…",
+          "path": "issue-299.md"
+        },
+        {
+          "name": "#298 Gas faults: a burner will not light, a failed thermocouple, and…",
+          "path": "issue-298.md"
+        },
+        {
+          "name": "#297 Kitchen appliances on the network: combi oven and dish station n…",
+          "path": "issue-297.md"
+        },
+        {
+          "name": "#296 Gas on the network: city gas, the meter and main valve, the kitc…",
+          "path": "issue-296.md"
+        },
+        {
+          "name": "#295 Engineer's manual refrigeration and lift sheet, and the lift res…",
+          "path": "issue-295.md"
+        },
+        {
+          "name": "#294 Lift machine room in Unreal: import LM01, install it below the s…",
+          "path": "issue-294.md"
+        },
+        {
+          "name": "#293 Lift machine models: motor and gearbox, brake, handwheel, contro…",
+          "path": "issue-293.md"
+        },
+        {
+          "name": "#292 Refrigeration plant in Unreal: import RF01, condensing units, be…",
+          "path": "issue-292.md"
+        },
+        {
+          "name": "#291 Refrigeration plant models: walk-in condensing units, the bar be…",
+          "path": "issue-291.md"
+        },
+        {
+          "name": "#290 Lift rescue and faults: the machine room, brake release and hand…",
+          "path": "issue-290.md"
+        },
+        {
+          "name": "#289 The lift on the network: it needs power, stops between floors in…",
+          "path": "issue-289.md"
+        },
+        {
+          "name": "#288 The bar taps: kegs, CO2 and the beer cooler feed the brass draug…",
+          "path": "issue-288.md"
+        },
+        {
+          "name": "#287 Correction: the live slot after the run - note",
+          "path": "issue-287.md"
+        },
+        {
+          "name": "#286 Spoiled stock: a warm cold room or freezer spoils the food, Illy…",
+          "path": "issue-286.md"
+        },
+        {
+          "name": "#285 Refrigeration on the network: cold room, freezer and bar fridges…",
+          "path": "issue-285.md"
+        },
+        {
+          "name": "#284 Engineer's manual electrical sheet and the Electrical Room wall…",
+          "path": "issue-284.md"
+        },
+        {
+          "name": "#283 Logbook, tags and message pad in Unreal: import RD01, replace th…",
+          "path": "issue-283.md"
+        },
+        {
+          "name": "#282 Engineer's logbook, isolation tag and tag board, front-desk mess…",
+          "path": "issue-282.md"
+        },
+        {
+          "name": "#281 Isolation tags: Jay hangs a DANGER tag on what he isolated, and…",
+          "path": "issue-281.md"
+        },
+        {
+          "name": "#280 NPC reports: staff tell Jay in person or leave a note at the fro…",
+          "path": "issue-280.md"
+        },
+        {
+          "name": "#279 A work order opens when someone notices: unreported faults, who…",
+          "path": "issue-279.md"
+        },
+        {
+          "name": "#278 Servicing the plant: Service at pumps, generators and burners lo…",
+          "path": "issue-278.md"
+        },
+        {
+          "name": "#277 Rounds and the logbook: daily and weekly duties, done by doing t…",
+          "path": "issue-277.md"
+        },
+        {
+          "name": "#276 Wear makes plant fail: failure chance rises with wear, wear faul…",
+          "path": "issue-276.md"
+        },
+        {
+          "name": "#275 Engineer's manual steam sheet and the Boiler Room wall schematic…",
+          "path": "issue-275.md"
+        },
+        {
+          "name": "#274 Radiators in the hotel rooms: one cast-iron radiator per heated…",
+          "path": "issue-274.md"
+        },
+        {
+          "name": "#273 Boiler Room in Unreal: import BR01, fit both boilers, live press…",
+          "path": "issue-273.md"
+        },
+        {
+          "name": "#272 Boiler Room models: oil burners, gauge glass, pressure gauge, bl…",
+          "path": "issue-272.md"
+        },
+        {
+          "name": "#271 Steam and heat faults: low water, burner flame-out, broken gauge…",
+          "path": "issue-271.md"
+        },
+        {
+          "name": "#270 Outdoor temperature and seasons, room temperatures, radiators he…",
+          "path": "issue-270.md"
+        },
+        {
+          "name": "#269 Laundry steam: the washers, steam press and mangle run on steam;…",
+          "path": "issue-269.md"
+        },
+        {
+          "name": "#268 Hot water: the calorifiers heat the hotel taps, cold-only when t…",
+          "path": "issue-268.md"
+        },
+        {
+          "name": "#267 Boiler work: light and shut the burner, gauge glass test, daily…",
+          "path": "issue-267.md"
+        },
+        {
+          "name": "#266 Steam on the network: two oil-fired boilers, steam pressure, the…",
+          "path": "issue-266.md"
+        },
+        {
+          "name": "#265 Engineer's manual: the fuel sheet - verified - done",
+          "path": "issue-265.md"
+        },
+        {
+          "name": "#264 Fuel faults: water in the bulk tank, airlocked line, blocked tra…",
+          "path": "issue-264.md"
+        },
+        {
+          "name": "#263 Diesel deliveries: order, the merchant fills at the fill point,…",
+          "path": "issue-263.md"
+        },
+        {
+          "name": "#262 Fuel plant in Unreal: import FS01, install it in the Fuel Store…",
+          "path": "issue-262.md"
+        },
+        {
+          "name": "#261 Fuel plant models: bulk tank, transfer pumps and the outside fil…",
+          "path": "issue-261.md"
+        },
+        {
+          "name": "#260 Transfer pumps: hand-pump and electric transfer from the bulk ta…",
+          "path": "issue-260.md"
+        },
+        {
+          "name": "#259 Fuel on the network: the bulk tank, fuel lines and generators th…",
+          "path": "issue-259.md"
+        },
+        {
+          "name": "#256 Readable gauges in Unreal: import GP01, mount on the generators…",
+          "path": "issue-256.md"
+        },
+        {
+          "name": "#254 Generator 2: diagnose the seized starter (the long-term repair i…",
+          "path": "issue-254.md"
+        },
+        {
+          "name": "#253 Generator 1 repairs: battery, water in the day tank, fuel filter…",
+          "path": "issue-253.md"
+        },
+        {
+          "name": "#252 Generator 1 start procedure: check, prime, crank, warm up, close…",
+          "path": "issue-252.md"
+        },
+        {
+          "name": "#251 Generators and change-over switches on the network (both start d…",
+          "path": "issue-251.md"
+        },
+        {
+          "name": "#250 Mains power cut: the GM can cut the city supply, and the water p…",
+          "path": "issue-250.md"
+        },
+        {
+          "name": "#249 Switchboard breakers: the eight bays in the Electrical Room swit…",
+          "path": "issue-249.md"
+        },
+        {
+          "name": "#255 Readable gauges for the generators and the switchboard (Blender,…",
+          "path": "issue-255.md"
+        },
+        {
+          "name": "#248 Power on the network: mains, two buses and every lighting circui…",
+          "path": "issue-248.md"
+        },
+        {
+          "name": "#245 Sleep retargeter built and measured; the bake is not the cause -…",
+          "path": "issue-245.md"
+        },
+        {
+          "name": "#244 Slimmer colliders: get close to people, and NPCs pass each other…",
+          "path": "issue-244.md"
+        },
+        {
+          "name": "#243 GM box 5: the GM acts on things and moves the story (lights, doo…",
+          "path": "issue-243.md"
+        },
+        {
+          "name": "#242 GM box 4: the GM acts on people (tap her shoulder and she turns…",
+          "path": "issue-242.md"
+        },
+        {
+          "name": "#241 GM box 3: the GM answers aloud, in Meredith's voice - verified -…",
+          "path": "issue-241.md"
+        },
+        {
+          "name": "#240 GM box 2: press Enter, type to the GM, get a written answer abou…",
+          "path": "issue-240.md"
+        },
+        {
+          "name": "#239 GM box 1: the game knows what I am looking at - verified - done",
+          "path": "issue-239.md"
+        },
+        {
+          "name": "#237 Staff bedrooms: bedside table and lamp, room light on when the d…",
+          "path": "issue-237.md"
+        },
+        {
+          "name": "#236 Staff move with purpose: no aimless wandering, spinning, popping…",
+          "path": "issue-236.md"
+        },
+        {
+          "name": "#235 Player movement tweaks: walk 10% faster, crouch on Left Ctrl - v…",
+          "path": "issue-235.md"
+        },
+        {
+          "name": "#234 Every woman walks the same feminine walk, barefoot or in heels -…",
+          "path": "issue-234.md"
+        },
+        {
+          "name": "#233 Player movement and camera: normal walk, Shift to hurry, Tab to…",
+          "path": "issue-233.md"
+        },
+        {
+          "name": "#232 Staff table: every place setting on the table, and the player ca…",
+          "path": "issue-232.md"
+        },
+        {
+          "name": "#230 Rose writes in the new ledger at the desk, pen held properly - v…",
+          "path": "issue-230.md"
+        },
+        {
+          "name": "#231 The game is not saving: one unknown item id throws the whole sav…",
+          "path": "issue-231.md"
+        },
+        {
+          "name": "#229 Model a real reception ledger, add it to the desk set and rebake…",
+          "path": "issue-229.md"
+        },
+        {
+          "name": "#228 Lobby desk clean-up: fuses and tools to the basement workshop, t…",
+          "path": "issue-228.md"
+        },
+        {
+          "name": "#227 Shared held-prop check tool for PIE smokes - verified - done",
+          "path": "issue-227.md"
+        },
+        {
+          "name": "#226 Severe stutter and low frame rate in PIE - verified - done",
+          "path": "issue-226.md"
+        },
+        {
+          "name": "#225 Staff hair shines bright white like metal - verified - done",
+          "path": "issue-225.md"
+        },
+        {
+          "name": "#224 Staff keep their schedule: breakfast ends and everyone goes to w…",
+          "path": "issue-224.md"
+        },
+        {
+          "name": "#223 Staff-table meal looks real: proper eating animation, everyone o…",
+          "path": "issue-223.md"
+        },
+        {
+          "name": "#222 Staff actually sit and eat at the staff table: fork to mouth, ch…",
+          "path": "issue-222.md"
+        },
+        {
+          "name": "#221 GPU crash every time Jason talks to Priya - verified - done",
+          "path": "issue-221.md"
+        },
+        {
+          "name": "#220 Staff-room door stays open; staff walk through doors instead of…",
+          "path": "issue-220.md"
+        },
+        {
+          "name": "#219 NPCs restored half-buried in the floor; test smokes must not wri…",
+          "path": "issue-219.md"
+        },
+        {
+          "name": "#218 Staff jam at the staff-room door: waiting NPCs crowd one spot an…",
+          "path": "issue-218.md"
+        },
+        {
+          "name": "#217 Rose stands upright and stays put while Jason talks to her at th…",
+          "path": "issue-217.md"
+        },
+        {
+          "name": "#216 Doors: silent at Play, quieter, staff open only doors they walk…",
+          "path": "issue-216.md"
+        },
+        {
+          "name": "#215 Cooking happens in the real kitchen, not in the staff passageway…",
+          "path": "issue-215.md"
+        },
+        {
+          "name": "#214 NPCs turn with their feet, not by spinning on the spot - verifie…",
+          "path": "issue-214.md"
+        },
+        {
+          "name": "#213 Staff change clothes in their own bedrooms, not where they stand…",
+          "path": "issue-213.md"
+        },
+        {
+          "name": "#212 Staff-room table: chairs pushed in, no leg/feet clipping, staff…",
+          "path": "issue-212.md"
+        },
+        {
+          "name": "#211 Conversations: always talk, no canned greetings, natural gaze, t…",
+          "path": "issue-211.md"
+        },
+        {
+          "name": "#209 Import the rear-bay brick fix from the one hotel master MS02 (Un…",
+          "path": "issue-209.md"
+        },
+        {
+          "name": "#208 One hotel master: bring #165 and #204 into MS02, fix rear-bay br…",
+          "path": "issue-208.md"
+        },
+        {
+          "name": "#210 No eye contact; everyone hunched looking down; NPCs 'busy' while…",
+          "path": "issue-210.md"
+        },
+        {
+          "name": "#207 NPCs fold over and hands are broken; bodies must stay still; con…",
+          "path": "issue-207.md"
+        },
+        {
+          "name": "#206 Conversation focus: E brings Jay face to face with the NPC (soft…",
+          "path": "issue-206.md"
+        },
+        {
+          "name": "#205 Hotel Eden rear facade: import the centred windows and pilaster…",
+          "path": "issue-205.md"
+        },
+        {
+          "name": "#204 Hotel Eden rear facade: centre windows and pilaster over the doo…",
+          "path": "issue-204.md"
+        },
+        {
+          "name": "#203 Meredith's hair clips into her skull at the forehead (MetaWrap s…",
+          "path": "issue-203.md"
+        },
+        {
+          "name": "#202 Seated staff look down when Jay talks to them; they should sit u…",
+          "path": "issue-202.md"
+        },
+        {
+          "name": "#201 Replace a character's body with a MetaWrap MetaHuman (workflow;…",
+          "path": "issue-201.md"
+        },
+        {
+          "name": "#200 Staff don't sit properly: feet through the floor, bodies through…",
+          "path": "issue-200.md"
+        },
+        {
+          "name": "#199 Staff bodies look see-through and hair is patchy - verified - do…",
+          "path": "issue-199.md"
+        },
+        {
+          "name": "#198 Staff sit too far from the staff-room table; food never reaches…",
+          "path": "issue-198.md"
+        },
+        {
+          "name": "#197 Staff sit and eat at Jason's staff-room table - verified - done",
+          "path": "issue-197.md"
+        },
+        {
+          "name": "#196 NPCs walk into walls and desks repeatedly (Lila at the reception…",
+          "path": "issue-196.md"
+        },
+        {
+          "name": "#195 Busy staff keep working when Jay is near; they stop only when he…",
+          "path": "issue-195.md"
+        },
+        {
+          "name": "#177 SL10: Illyana cooks, Kat serves - verified - done",
+          "path": "issue-177.md"
+        },
+        {
+          "name": "#159 NB-13: Six women in the dining room at full frame rate - verifie…",
+          "path": "issue-159.md"
+        },
+        {
+          "name": "#176 SL9: Characters keep living when you can't see them - verified -…",
+          "path": "issue-176.md"
+        },
+        {
+          "name": "#158 NB-12: NPCs can touch the player - verified - done",
+          "path": "issue-158.md"
+        },
+        {
+          "name": "#194 Meredith shows an arms-out pose instead of desk work (animation…",
+          "path": "issue-194.md"
+        },
+        {
+          "name": "#175 SL8: shared Body binding repaired; desk work visible - handed to…",
+          "path": "issue-175.md"
+        },
+        {
+          "name": "#174 NPC Life SL7: Personality and mood pass — traits wired to scorin…",
+          "path": "issue-174.md"
+        },
+        {
+          "name": "#156 NPC Body NB-10: Life layers and self-contact — breathing, fidget…",
+          "path": "issue-156.md"
+        },
+        {
+          "name": "#193 Shoe mask hides feet and pantyhose in L_ShoeFit - verified - done",
+          "path": "issue-193.md"
+        },
+        {
+          "name": "#192 Shoe-fitting scene with all six women and the shared mask (Jason…",
+          "path": "issue-192.md"
+        },
+        {
+          "name": "#191 Rose walks in her fitted pumps - handed to verification",
+          "path": "issue-191.md"
+        },
+        {
+          "name": "#190 Apply Jason's shoe fit to Rose and mask feet and pantyhose insid…",
+          "path": "issue-190.md"
+        },
+        {
+          "name": "#188 Shoe-fit scene: live High Heels Rig angle on Rose - verified - d…",
+          "path": "issue-188.md"
+        },
+        {
+          "name": "#187 Shoe-fit scene: Rose in heel pose with adjustable shoes for Jaso…",
+          "path": "issue-187.md"
+        },
+        {
+          "name": "#184 NB-06d: partial delivery; fit remains failed - handed to verific…",
+          "path": "issue-184.md"
+        },
+        {
+          "name": "#185 Staff talk to the player — nobody should be 'busy' all the time…",
+          "path": "issue-185.md"
+        },
+        {
+          "name": "#186 Character kit: a new NPC in five minutes — one shared character…",
+          "path": "issue-186.md"
+        },
+        {
+          "name": "#183 NPC Body NB-06c: One modular animation system for all six women…",
+          "path": "issue-183.md"
+        },
+        {
+          "name": "#173 NPC Life SL6: Whole-day life in the hotel — routines, uniforms,…",
+          "path": "issue-173.md"
+        },
+        {
+          "name": "#178 NPC Body NB-03d: Kat, Priya and Illyana come alive — bodies plac…",
+          "path": "issue-178.md"
+        },
+        {
+          "name": "#157 NPC Body NB-11: Sleep — bed Smart Objects, getting in and out, s…",
+          "path": "issue-157.md"
+        },
+        {
+          "name": "#181 NPC Body NB-06b: High heels in uniform — Jason's heels rig and s…",
+          "path": "issue-181.md"
+        },
+        {
+          "name": "#182 NPC Body NB-03e: Reception is a standing post — remove the chair…",
+          "path": "issue-182.md"
+        },
+        {
+          "name": "#180 Doors: occupancy locks and knock-to-enter — private rooms lock w…",
+          "path": "issue-180.md"
+        },
+        {
+          "name": "#155 NPC Body NB-09: Props and meals — grip system, dining seats, sta…",
+          "path": "issue-155.md"
+        },
+        {
+          "name": "#154 NPC Body NB-08: Environment contact — wall/railing brush, door-h…",
+          "path": "issue-154.md"
+        },
+        {
+          "name": "#153 NPC Body NB-07: Stairs — AWhispersStaircase, clip foot-curve ext…",
+          "path": "issue-153.md"
+        },
+        {
+          "name": "#172 NPC Life SL5: Job board and Housekeeping — Lila turns over rooms…",
+          "path": "issue-172.md"
+        },
+        {
+          "name": "#152 NPC Body NB-06: Locomotion — GASP motion matching per body profi…",
+          "path": "issue-152.md"
+        },
+        {
+          "name": "#171 Gate L1 ready to play - verified - done",
+          "path": "issue-171.md"
+        },
+        {
+          "name": "#163 NPC Body NB-05b: NPCs can walk the whole hotel — fix hallway/doo…",
+          "path": "issue-163.md"
+        },
+        {
+          "name": "#170 NPC Life SL3: Schedule, roster, world time, life events and pers…",
+          "path": "issue-170.md"
+        },
+        {
+          "name": "#169 NPC Life SL2: Staff StateTree shell — ST_StaffLife seven bands,…",
+          "path": "issue-169.md"
+        },
+        {
+          "name": "#168 NPC Life SL1: Life core — WhispersLife plugin, needs, personalit…",
+          "path": "issue-168.md"
+        },
+        {
+          "name": "#162 NPC Body NB-03c: Meredith and Lila come alive ΓÇö gestures, thin…",
+          "path": "issue-162.md"
+        },
+        {
+          "name": "#166 Import the C08 doorway fix and install the last five Hotel Eden…",
+          "path": "issue-166.md"
+        },
+        {
+          "name": "#179 Saves: Continue refuses every slot (ItemLedger payload layout ch…",
+          "path": "issue-179.md"
+        },
+        {
+          "name": "#165 Hotel Eden model: cut Meredith's office doorway (D-MO-24) and wi…",
+          "path": "issue-165.md"
+        },
+        {
+          "name": "#167 NPC Life: plan integrated (map #167, slices #168-#177) - note",
+          "path": "issue-167.md"
+        },
+        {
+          "name": "#164 164: AC5 walkthrough verdict needed - needs Jason",
+          "path": "issue-164.md"
+        },
+        {
+          "name": "#161 NPC Body NB-03b: Rose, her gestures and the preview booth use th…",
+          "path": "issue-161.md"
+        },
+        {
+          "name": "#151 NPC Body NB-05: Adaptive Pathfinding spike — compare with navmes…",
+          "path": "issue-151.md"
+        },
+        {
+          "name": "#150 NPC Body NB-04: Characters settings tab with live preview booth…",
+          "path": "issue-150.md"
+        },
+        {
+          "name": "#149 NPC Body NB-03: Rose at reception — desk Smart Objects, sitting,…",
+          "path": "issue-149.md"
+        },
+        {
+          "name": "#148 NB-02: Rose stare reaction and gaze delivery - handed to verific…",
+          "path": "issue-148.md"
+        },
+        {
+          "name": "#147 NPC Body NB-01: WhispersBody plugin and layered body anim graph…",
+          "path": "issue-147.md"
+        },
+        {
+          "name": "#160 NPC Body & Gaze: specs and issues ready - note",
+          "path": "issue-160.md"
+        },
+        {
+          "name": "#143 Game Settings: optional pre-response filler phrases, off by defa…",
+          "path": "issue-143.md"
+        },
+        {
+          "name": "#142 Game homepage: replace the lobby mockup with the actual empty Ho…",
+          "path": "issue-142.md"
+        },
+        {
+          "name": "#146 NPCs check their inventory and remember possession from game eve…",
+          "path": "issue-146.md"
+        },
+        {
+          "name": "#145 NPC inventories on the item ledger: give, take, put away, report…",
+          "path": "issue-145.md"
+        },
+        {
+          "name": "#144 Story items: unique ids, never lost, always located (item ledger…",
+          "path": "issue-144.md"
+        },
+        {
+          "name": "#139 Whispers Mind WM-26: packaged build with Whispers Mind + Phase 5…",
+          "path": "issue-139.md"
+        },
+        {
+          "name": "#138 Whispers Mind WM-25: GM options - Director intensity, chatter, c…",
+          "path": "issue-138.md"
+        },
+        {
+          "name": "#137 Whispers Mind WM-24: layered memory and nightly consolidation -…",
+          "path": "issue-137.md"
+        },
+        {
+          "name": "#136 Whispers Mind WM-23: NPC-to-NPC conversations - staff talk to ea…",
+          "path": "issue-136.md"
+        },
+        {
+          "name": "#141 Whispers Mind WM-22c: high-performance memory reads - in-memory…",
+          "path": "issue-141.md"
+        },
+        {
+          "name": "#140 Whispers Mind WM-22b: world registry read from the level, live r…",
+          "path": "issue-140.md"
+        },
+        {
+          "name": "#135 Whispers Mind WM-22: more NPCs - Meredith and Lila join Rose (Me…",
+          "path": "issue-135.md"
+        },
+        {
+          "name": "#134 Whispers Mind WM-21c: repair steps confirm themselves ΓÇö timed…",
+          "path": "issue-134.md"
+        },
+        {
+          "name": "#133 Whispers Mind WM-21b: Director in the real hotel + Jason's one-c…",
+          "path": "issue-133.md"
+        },
+        {
+          "name": "#132 Whispers Mind WM-21: three-day playtest — the Director makes eac…",
+          "path": "issue-132.md"
+        },
+        {
+          "name": "#131 Whispers Mind WM-20: Director debug panel — plans, beats, comman…",
+          "path": "issue-131.md"
+        },
+        {
+          "name": "#130 Whispers Mind WM-19: the Director's heartbeat — world digest, wa…",
+          "path": "issue-130.md"
+        },
+        {
+          "name": "#129 Whispers Mind WM-18: the Director's dawn — Day Plan, validator,…",
+          "path": "issue-129.md"
+        },
+        {
+          "name": "#128 Whispers Mind WM-17: Facilities & Work Orders — spec and ApplyFa…",
+          "path": "issue-128.md"
+        },
+        {
+          "name": "#127 Whispers Mind WM-16: game event bus — Whispers.Event.* from door…",
+          "path": "issue-127.md"
+        },
+        {
+          "name": "#126 WM-15: Rose fetches and lends the library key - handed to verifi…",
+          "path": "issue-126.md"
+        },
+        {
+          "name": "#125 Whispers Mind WM-14: NPC command executor — npc.* actions throug…",
+          "path": "issue-125.md"
+        },
+        {
+          "name": "#124 Whispers Mind WM-13: NPC perception — what Rose can see and hear…",
+          "path": "issue-124.md"
+        },
+        {
+          "name": "#120 Whispers Mind WM-11: Rose lip-sync, emotion and gesture tags - v…",
+          "path": "issue-120.md"
+        },
+        {
+          "name": "#122 WM-10b: final narration reading check - needs Jason",
+          "path": "issue-122.md"
+        },
+        {
+          "name": "#121 Whispers Mind WM-12: thinking pose, canned acknowledgements and…",
+          "path": "issue-121.md"
+        },
+        {
+          "name": "#119 Whispers Mind WM-10: streaming voice pipeline — push-to-talk, VA…",
+          "path": "issue-119.md"
+        },
+        {
+          "name": "#118 Whispers Mind WM-09: voice spike — TTS and STT providers measure…",
+          "path": "issue-118.md"
+        },
+        {
+          "name": "#116 Whispers Mind WM-07b: memory recall repair — relevance must lead…",
+          "path": "issue-116.md"
+        },
+        {
+          "name": "#115 Whispers Mind WM-05b: Rose's staff uniform as a MetaHuman wardro…",
+          "path": "issue-115.md"
+        },
+        {
+          "name": "#117 Rework for #115: Rose uniform collar and shoulder deformation -…",
+          "path": "issue-117.md"
+        },
+        {
+          "name": "#114 IV02-B: ivy prototype — B6 approved by Jason - verified - done",
+          "path": "issue-114.md"
+        },
+        {
+          "name": "#110 WM-08: persistence tie-in - verified - done",
+          "path": "issue-110.md"
+        }
+      ],
+      "status": "active",
+      "pinned": true,
+      "defaultStep": 0
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering",
+      "description": "Hotel Eden engineering: building services and Jay's phone. Phone queued as #313-#321 (model by a Fable 5.2 session); slice 8 (economy) queued as #304-#312; slices 1-7 done.",
+      "type": "group",
+      "category": "dev",
+      "created": "2026-11-28",
+      "updated": "2026-12-01",
+      "folder": "2026-11-28_engineering",
+      "steps": [
+        {
+          "name": "Jay's phone - grilled and queued (1 Dec)",
+          "path": "phone-plan.md"
+        },
+        {
+          "name": "Building services slice 8 - the economy, grilled and queued (1 Dec)",
+          "path": "building-services-slice-8-plan.md"
+        },
+        {
+          "name": "Building services slice 7 - gas and the kitchen, queued (30 Nov)",
+          "path": "building-services-slice-7-plan.md"
+        },
+        {
+          "name": "Building services slice 6 - refrigeration, lift, bar taps, queued (30 Nov)",
+          "path": "building-services-slice-6-plan.md"
+        },
+        {
+          "name": "Building services slice 5 - the work, queued (30 Nov)",
+          "path": "building-services-slice-5-plan.md"
+        },
+        {
+          "name": "Building services slice 4 - steam and heat, queued (29 Nov)",
+          "path": "building-services-slice-4-plan.md"
+        },
+        {
+          "name": "Building services slice 3 - fuel, queued (28 Nov)",
+          "path": "building-services-slice-3-plan.md"
+        },
+        {
+          "name": "Building services slice 2 - power, queued (28 Nov)",
+          "path": "building-services-slice-2-plan.md"
+        },
+        {
+          "name": "Building services slice 1 - night work (28 Nov)",
+          "path": "building-services-slice-1.md"
+        }
+      ],
+      "status": "active",
+      "pinned": false,
+      "defaultStep": 0
+    },
+    {
       "id": "my-dream-game",
       "title": "My Dream Game",
       "description": "Mr. Mak 64: a small Sky Islands adventure, with character studies, world layouts and a development board.",
@@ -79,43 +929,43 @@
       "type": "group",
       "category": "image-gen",
       "created": "2026-09-15",
-      "updated": "2026-09-15",
+      "updated": "2026-10-11",
       "folder": "2026-09-15_arachne-character",
       "steps": [
         {
-          "name": "Version 1 · Creature concepts",
+          "name": "Version 1 - Creature concepts",
           "path": "report.html"
         },
         {
-          "name": "Version 2 · A stronger premise",
+          "name": "Version 2 - A stronger premise",
           "path": "report_v2.html"
         },
         {
-          "name": "Version 3 · Four directions",
+          "name": "Version 3 - Four directions",
           "path": "report_v3.html"
         },
         {
-          "name": "Version 4 · Targeted refinement",
+          "name": "Version 4 - Targeted refinement",
           "path": "report_v4.html"
         },
         {
-          "name": "Version 5 · Arachne exploration",
+          "name": "Version 5 - Arachne exploration",
           "path": "report_v5.html"
         },
         {
-          "name": "Version 6 · Style refinement",
+          "name": "Version 6 - Style refinement",
           "path": "report_v6.html"
         },
         {
-          "name": "Version 7 · The mixed direction",
+          "name": "Version 7 - The mixed direction",
           "path": "report_v7.html"
         },
         {
-          "name": "Version 8 · A coherent queen",
+          "name": "Version 8 - A coherent queen",
           "path": "report_v8.html"
         },
         {
-          "name": "Version 9 · Palette studies",
+          "name": "Version 9 - Palette studies",
           "path": "report_v9.html"
         },
         {
@@ -129,42 +979,313 @@
     },
     {
       "id": "whispers-eden",
-      "title": "Whispers of Eden's Embrace",
-      "description": "Project hub for the Hotel Eden dark-fantasy life simulator: product direction, working notes, and implementation handoffs.",
+      "title": "Hotel Eden - Whispers",
+      "description": "13 Nov evening (owner's review): the office rug and portraits sharp again (texture streaming), Meredith's swivel-chair seat square to the desk and her head level when talked to (a gaze fix in C++, play-checked), and the grey Life blocks removed from her bedroom; then the office window lights put in the office's lighting zone, and NPCs no longer vanish for good when their remembered place becomes undrawable (population fix in C++; Illyana redrawn in the kitchen). MB01 (13 Nov): Meredith's lake bedroom built in MS02 after the owner's reference for review (no furniture), then ported to Unreal on the owner's word (L_HotelEden_Building / L_EdenE2K, as the office: 109 placements, the dressing-room door's new face swinging on its leaf, three lights in a new bedroom zone, simple colliders, play-checked; the portraits' texture streaming fixed): a new Adam chimneypiece (carved frieze with husk garlands, paterae, jamb drops; 5.7M-tri source baked to 368 tris and 4K maps) on a chimney breast, a three-bay bookcase with the office's books beside the dressing-room door, the lake windows in the office's own swag, tails, curtains and sheers (the same window mesh) in a deep green velvet, olive-bronze silk-sheen damask over a mahogany dado, herringbone parquet with The Met's navy Harshang carpet, three AIC portraits, a panelled mahogany face on the dressing-room door; the shared sheer's sides fixed in the office too (MS02 and Unreal). MO01 (12 Nov): Meredith's lake office built in MS02 after the owner's reference for review (Blender first): white marble chimneypiece with scanned carving and a herringbone-brick firebox, mahogany bookcase wall with a library ladder and an alcove bookcase, damask over a mahogany dado, arched architraves on the four Gothic windows, herringbone parquet with an AIC Ushak rug, three AIC portraits in AF02 frames, game-rule Fireplace / WindowFill / PictureLight. Revised after the owner's review (12 Nov): a single swag with pleated tails on every window, two EC01 sconces on the chimney breast (the corridor's 1,400 lm point profile), and final game books (192 period volumes on one atlas, every shelf), a pair of brass candelabra and an arch-top mantel clock delivered with the room. Third review (12 Nov): the rug enlarged to 5.30 x 3.53 m and restored a little (richer, less worn), the temporary furniture removed, and the lobby's approved stair palm (FUR-024 P03, its own meshes) placed at its own size in the corner across from the door. In Unreal (12 Nov, owner: port it, moody lighting, simple colliders): MO01 installed in L_HotelEden_Building / L_EdenE2K with materials rebuilt from the Blender graphs, eight light fixtures in its own light zone (shadowless 500 lm window fills, the corridor's sconces, fire with the lobby's flame and crackle), an office look volume and five simple colliders; the MS02 corridor lights were synced to Unreal's point lights first. Furnished (12 Nov, owner): the approved chesterfield, pedestal desk and swivel chair (FUR-106 to FUR-108, now in the approved library) placed after the reference in MS02 and E2K, the grey Life desk blocks removed; Meredith now walks in, sits and works at the new desk (the chair lets her through and her office room now covers the whole office). On 13 Nov, at the owner's choice, she was walked back to her office in the owner's Continue save, where earlier unisolated Play tests had left her stranded in the kitchen; Continue now finds her at her desk. EC01 (11 Nov): the Level 3 Executive Corridor outside Meredith's office and bedroom is built in MS02 and installed in Unreal (L_EdenE2K via L_HotelEden_Building; working doors refitted, 12 game-rule sconces in their own light zone) after Level3Corridor.png: new mahogany and figured-veneer panelling with fluted pilasters and a full entablature, carved double doors and a six-panel side door with carving from CC0 scans, 18 portraits in AF02 frames, 12 S06 brass oil-lamp sconces lit under the WallSconce game rule, emerald runner and plank floor; high-poly baked to low-poly game meshes, basic UCX colliders; reopened and checked. Revised in Unreal after the owner's review (doors, sconce lighting, materials rebuilt from Blender), and the gate into the corridor set in its frame in MS02 and Unreal (12 Nov). BS01 R4 (26 Oct): stairs rebuilt within the hotel’s 5.40 m cores, 2.40 m clear access and level landings; adjoining rooms reshaped. Actual-master circulation checks pass. Engine synchronization remains pending. LM01 follow-up (21 Oct): the lobby is always lit (a never-dormant zone, checked in the packaged build from both stairs and a guest room); not baked, because Lumen discards baked lighting; its light cost is the three backlight rects (about 0.5 ms), and the cheaper variants tested all lost its warm look, so it is kept as is (LM01_lobby_variants.png). LC01/LM01 (21 Oct): the lobby's painted-glass vault now lights fully (one master with an Unreal-units backlight, rects moved below the vault); hotel lights follow the player by floor and section with dormancy on; from outside only the lobby and 15 lit guest rooms are on (Director fixes in C++, frame-time neutral as measured). GL01 (21 Oct): hotel glass fixed (Thin Translucent with Lumen front-layer reflections, no longer milky and glowing) and motion blur off, in the PK11 build; record hotel-glass-gl01/README.md. EN03 (20 Oct): all grounds vegetation removed at the owner's request (lane and gate kept). PK11 (20 Oct): standalone packaged build of L_EdenE2K with a launcher (tools/standalone/Launch-EdenE2K.cmd; -View/-Profile), 113 fps at ForestRoad; the cook fix unplugged a stray Substrate anisotropy pin in three Megascans masters. EN01 (20 Oct): front entrance in L_EdenE2K: a kerbed 2K cobble lane from the gate stopping 19.5 m short of the hotel for a fountain and garden, a Black Poplar allee, Greasewood bushes in front of the gate walls, and a procedural Norway Maple grove with ferns along the north end and both sides (nothing south of the hotel). FG02 (19 Oct): front gate revised: 20 ft walls each side, scanned rough brick as a material with a height map on low-poly walls and piers, ivy all over, and the whole gate on one 4K texture sheet; installed in L_EdenE2K at the end of the road with Nanite and working AC_DoorSystem gates (play-checked). RG01 (19 Oct): the road now ends heading south, straight at the entrance, at a gate point; the lake view is clear of PCG for hand placing. LS01 (19 Oct): the hotel moved 36 m nearer the lake (17.6-27 m from the water) on an extended pad, and logs and stumps have colliders. LC01 (19 Oct): every spruce has a trunk box collider, and the Lumen surface-cache notice is fixed. HP01 (19 Oct): Hotel Eden on the E2K pad with its lighting and sound systems, the player starting in the lobby, hero trees in groves with ferns at their bases, and a vegetation performance pass. E2K terrain: a new 2 x 2 km Gaea valley basin with a small lake, a river and swamp from the west, Eden on the north shore and a natural 1.2 km road route, in the new Unreal level L_EdenE2K. Full hotel (SH01 + DR01 doors) in Whispers 5.8 L_Eden as one Level Instance on the lake shore, with shaped grounds and the main lake filled with water; DR01 interior doors installed in Unreal, UR03 / PK05, fifteen staff approvals, approved vanity and drafting table; approved BK04 separate bookcase with flush wall fit, SQ07 drafting table and white finishes, style guide and floor layouts; PF01 Passageway Flooring built in the master: satin straight oak (0.36) in every guest passageway and the upper galleries, B burgundy runners in the hallways only, Unreal import pending; PW01 Passageway Walls built in the master: walnut wainscot cut from the lobby's carved bay, muted-green damask paper, picture rail and ivory cornice in every guest passageway, Unreal import pending. PL01 Passageway Lighting: approved S05 R2 installed in MS02, 105 linked sconces with 210 warm lights across Levels 1-3; saved/reopened with original geometry preserved. Installed corridor views and plans available. PL01 lighting is in Unreal: one prefab (BP_PL01_WallSconce_S05) placed 105 times in the hotel building level, verified in L_Eden; play-mode tuning open. DR01 doors work in play (E fixed: two handlers answered one press; rebuilt): the door gameplay is one component (AC_DoorSystem) on the DR01 prefabs, idle doors do not tick. PL01 sconces are WhispersLighting fixtures (one light each, 140 lights registered), interior look volume, ambience zones and audio mix installed in L_Eden (Hotel Systems tab).",
       "type": "group",
       "category": "dev",
       "created": "2026-09-27",
-      "updated": "2026-11-13",
+      "updated": "2026-11-24",
       "folder": "2026-09-27_whispers",
       "steps": [
         {
-          "name": "Project hub",
+          "name": "Project overview",
           "path": "index.html"
+        },
+        {
+          "name": "Basement - Laundry R5",
+          "path": "basement-bs01-review.html"
         },
         {
           "name": "Ivy - Nanite IV02",
           "path": "ivy-nanite-iv02-review.html"
         },
         {
+          "name": "Lighting - LM01 plan",
+          "path": "hotel-lights-lm01-plan.md"
+        },
+        {
+          "name": "Front entrance - EN01",
+          "path": "front-entrance-en01-review.html"
+        },
+        {
+          "name": "Memory - MM01 review",
+          "path": "hotel-memory-mm01-review.html"
+        },
+        {
+          "name": "Memory - MM01 plan",
+          "path": "hotel-memory-mm01-plan.md"
+        },
+        {
+          "name": "Front gate - FG02",
+          "path": "front-gate-fg02-review.html"
+        },
+        {
+          "name": "Front gate - FG01 (superseded)",
+          "path": "front-gate-fg01-review.html"
+        },
+        {
+          "name": "Terrain - E2K valley basin",
+          "path": "eden-terrain-e2k-review.html"
+        },
+        {
+          "name": "E2K - Hotel, hero trees, performance",
+          "path": "e2k-hotel-hp01-review.html"
+        },
+        {
+          "name": "Latest work - UR03 / PK05",
+          "path": "hotel-repair-ur03.html"
+        },
+        {
+          "name": "Furnishings - Development",
+          "path": "furnishings-development.html"
+        },
+        {
+          "name": "Furnishings - Approved",
+          "path": "approved-furnishings.html"
+        },
+        {
+          "name": "Style guide",
+          "path": "style-guide.html"
+        },
+        {
+          "name": "Floor layouts",
+          "path": "floor-layouts.html"
+        },
+        {
+          "name": "Hotel Systems",
+          "path": "hotel-unreal-systems-review.html"
+        },
+        {
+          "name": "Passageway Lighting",
+          "path": "passageway-lighting-pl01-review.html"
+        },
+        {
+          "name": "Passageway Walls",
+          "path": "passageway-walls-pw01-review.html"
+        },
+        {
+          "name": "Passageway Flooring",
+          "path": "passageway-flooring-pf01-review.html"
+        },
+        {
+          "name": "Hallway floors - Concepts",
+          "path": "hallway-floor-hf01-review.html"
+        },
+        {
+          "name": "Interior doors - DR01",
+          "path": "doors-dr01-review.html"
+        },
+        {
+          "name": "Staff wing hallways - SH01",
+          "path": "staff-hallways-sh01-review.html"
+        },
+        {
+          "name": "Staff dining room + servery + dining set - SR01 (Eden 2K)",
+          "path": "staff-room-sr01-review.html"
+        },
+        {
+          "name": "Executive Corridor - EC01",
+          "path": "executive-corridor-ec01-review.html"
+        },
+        {
           "name": "Meredith's Office - MO01",
           "path": "meredith-office-mo01-review.html"
         },
         {
-          "name": "Working notes",
-          "path": "notes.md"
+          "name": "Meredith's Bedroom - MB01",
+          "path": "meredith-bedroom-mb01-review.html"
         },
         {
-          "name": "Next session",
-          "path": "next-session.md"
+          "name": "Guest suites - SU01 sample (Room 202)",
+          "path": "guest-suites-su01-review.md"
         },
         {
-          "name": "Model library",
-          "path": "model-library.md"
+          "name": "Lobby gallery - LG01 (oxblood)",
+          "path": "lobby-gallery-lg01-review.md"
         }
       ],
       "status": "active",
       "pinned": true,
       "defaultStep": 1
+    },
+    {
+      "id": "bingo-collaborative-workspace",
+      "title": "Bingo Collaborative Workspace",
+      "description": "Ascent GX10 deployment design settled 16 November 2026 (llama-server, gpt-oss-120b, pgvector library, Mother-watched ingestion, Preliminary Review) as plan only; work runs V0.16, changes become V0.17. V0.15 installed locally and verified on Transcend earlier.",
+      "type": "group",
+      "category": "project",
+      "created": "2026-10-02",
+      "updated": "2026-11-18",
+      "folder": "2026-10-02_bingo-collaborative-workspace",
+      "steps": [
+        {
+          "name": "Project brief",
+          "path": "brief.md"
+        },
+        {
+          "name": "Prototype",
+          "path": "prototype.md"
+        },
+        {
+          "name": "Implementation",
+          "path": "implementation.md"
+        },
+        {
+          "name": "Integrated review",
+          "path": "integrated-review.html"
+        },
+        {
+          "name": "Resources management",
+          "path": "resources.md"
+        },
+        {
+          "name": "Project context",
+          "path": "context.md"
+        },
+        {
+          "name": "Team & accounts",
+          "path": "accounts.md"
+        },
+        {
+          "name": "Weekly reporting",
+          "path": "weekly-reporting.md"
+        },
+        {
+          "name": "Codex skills",
+          "path": "codex-skills.md"
+        },
+        {
+          "name": "Admin & data sources",
+          "path": "admin.md"
+        },
+        {
+          "name": "MCM loading fix",
+          "path": "mcm-loading.md"
+        },
+        {
+          "name": "Mother access check",
+          "path": "mother-diagnostics.md"
+        },
+        {
+          "name": "UX implementation review",
+          "path": "ux-review.html"
+        },
+        {
+          "name": "Data import",
+          "path": "data-import.html"
+        },
+        {
+          "name": "Source & offline release",
+          "path": "github-source.html"
+        },
+        {
+          "name": "Manual installation",
+          "path": "manual-install.html"
+        },
+        {
+          "name": "Isolated rehearsal",
+          "path": "isolated-rehearsal.html"
+        },
+        {
+          "name": "02 / Portability",
+          "path": "portability.html"
+        },
+        {
+          "name": "03 / Maintainability",
+          "path": "maintainability.html"
+        },
+        {
+          "name": "04 / Expansion",
+          "path": "expansion.html"
+        },
+        {
+          "name": "Version control & backups",
+          "path": "version-control.html"
+        },
+        {
+          "name": "Updates & recovery guide",
+          "path": "updates-and-backups.html"
+        },
+        {
+          "name": "V0.02 / Site administration",
+          "path": "site-administration.html"
+        },
+        {
+          "name": "V0.02 / Implementation checks",
+          "path": "site-administration-review.html"
+        },
+        {
+          "name": "V0.03 / Mother connection",
+          "path": "mother-connection.html"
+        },
+        {
+          "name": "V0.03 / Implementation checks",
+          "path": "mother-connection-review.html"
+        },
+        {
+          "name": "Work USB / Install V0.06",
+          "path": "work-usb-installation.html"
+        },
+        {
+          "name": "Work mail / Compatibility review",
+          "path": "work-mail-review.html"
+        },
+        {
+          "name": "Work USB / Guided setup",
+          "path": "automated-setup.html"
+        },
+        {
+          "name": "V0.04 / Optional AI setup",
+          "path": "optional-ai-setup.html"
+        },
+        {
+          "name": "V0.07 / Offline LAN HTTPS",
+          "path": "lan-https.html"
+        },
+        {
+          "name": "V0.07 / Work fixes & upgrade",
+          "path": "work-testing.html"
+        },
+        {
+          "name": "V0.08 / Release candidate",
+          "path": "release-candidate.html"
+        },
+        {
+          "name": "V0.08 / Handoff & onsite checks",
+          "path": "v008/RELEASE-HANDOFF.md"
+        },
+        {
+          "name": "V0.09 / Agent harness",
+          "path": "v009/README.md"
+        },
+        {
+          "name": "V0.10 / Next update",
+          "path": "next-update.html"
+        },
+        {
+          "name": "V0.10 / Follow-up",
+          "path": "v010-follow-up.html"
+        },
+        {
+          "name": "V0.11 / Core fixes",
+          "path": "core-fixes.html"
+        },
+        {
+          "name": "V0.14 / Local update & USB",
+          "path": "v014-update.html"
+        },
+        {
+          "name": "V0.15 / Local update & USB",
+          "path": "v015-update.html"
+        },
+        {
+          "name": "Ascent GX10 / Design & plan",
+          "path": "ascent-gx10.html"
+        }
+      ],
+      "status": "active",
+      "pinned": false,
+      "defaultStep": 40
     }
   ]
 }

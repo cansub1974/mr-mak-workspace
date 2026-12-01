@@ -11,7 +11,7 @@ figure img{width:100%;height:auto;display:block;border-radius:7px;background:#1b
 </style>
 </head>
 <body><main class="container">
-<p class="eyebrow">Hotel Eden · Level 3 · Meredith's office · MO01 · 12 November 2026, revised twice the same day, in Unreal and furnished the same evening; hero desk and swivel chair 13 November</p>
+<p class="eyebrow">Hotel Eden · Level 3 · Meredith's office · MO01 · 12 November 2026, revised twice the same day, in Unreal and furnished the same evening; hero desk and swivel chair 13 November; rug, portraits, chair and Meredith's head fixed that evening</p>
 <h1>Meredith's Office</h1>
 <p class="lead">Meredith's lake office, built in the MS02 master after your reference, behind the Executive Corridor's carved doors.</p>
 <ul>
@@ -23,6 +23,35 @@ figure img{width:100%;height:auto;display:block;border-radius:7px;background:#1b
 </ul>
 <p class="lead">Everything is a game mesh. The carved mantel, the drapery, the candelabra and the clock are high-poly sources baked into low-poly meshes.</p>
 <p class="callout"><strong>Finished and in the game.</strong> The office is installed in Unreal (<code>L_EdenE2K</code>, through the hotel level), with its lights, fire and simple colliders, and furnished with your approved desk, chair and chesterfield. Meredith sits and works at the desk. See <a href="#furniture">Furniture</a> and <a href="#unreal">In the game</a>. The later sections are the Blender renders of the same game meshes.</p>
+
+<section class="mak-card" id="fixes-1113">
+<h2>Fixes after your review · 13 November, evening</h2>
+<p>You reported: “The rug in the office is fucked up.” “When I talk to Meredith, her head tilts back and to the side.” “Her chair is not straight with the desk when she sits in it.” And: fix the office portraits. Your screenshots are on the left, the game after the fix on the right.</p>
+<div class="pair">
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Owner_Rug_Before.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Owner_Rug_Before.png" alt="Owner's screenshot: the office rug in the game as a smeared, blurred red and blue patch with no readable pattern" loading="lazy"></a>
+<figcaption>Before (your screenshot): the rug blurred. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Owner_Rug_Before.png" download>Download</a></figcaption></figure>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Office_Rug_After.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Office_Rug_After.png" alt="The office in Play after the fix: the Turkish rug sharp, with its red field, central medallion and blue border clear, under the desk and Meredith" loading="lazy"></a>
+<figcaption>After: the rug's full pattern. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Office_Rug_After.png" download>Download</a></figcaption></figure>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Owner_Talk_Before.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Owner_Talk_Before.png" alt="Owner's screenshot: talking to Meredith, her head thrown back and tilted hard to one side, eyes rolled toward the ceiling" loading="lazy"></a>
+<figcaption>Before (your screenshot): head back and to the side. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Owner_Talk_Before.png" download>Download</a></figcaption></figure>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Meredith_Talk_After.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Meredith_Talk_After.png" alt="Talking to Meredith in Play after the fix: her head upright and level, looking straight at the player, the fireplace behind her" loading="lazy"></a>
+<figcaption>After: head level, looking at you. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Meredith_Talk_After.png" download>Download</a></figcaption></figure>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Owner_Chair_Before.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Owner_Chair_Before.png" alt="Owner's screenshot from above: Meredith reading at the desk, the swivel chair under her turned well off square to the desk" loading="lazy"></a>
+<figcaption>Before (your screenshot): the chair turned off the desk. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Owner_Chair_Before.png" download>Download</a></figcaption></figure>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Chair_Seated_After.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Chair_Seated_After.png" alt="From behind and above in Play after the fix: Meredith seated at the desk, the chair's back centred behind her and square to the desk" loading="lazy"></a>
+<figcaption>After: the seat square to the desk. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Chair_Seated_After.png" download>Download</a></figcaption></figure>
+</div>
+<figure><a href="review-media/hotel-unreal-mo01/fix_1113/Office_Portrait_After.png"><img src="review-media/hotel-unreal-mo01/fix_1113/Office_Portrait_After.png" alt="The office fireplace wall in Play after the fix: the large portrait over the mantel and the small one in the bookcase both sharp, Meredith seated in front of the fire" loading="lazy"></a>
+<figcaption>The portraits after the fix, at the resolution the game streams at this distance. · <a class="media-download" href="review-media/hotel-unreal-mo01/fix_1113/Office_Portrait_After.png" download>Download</a></figcaption></figure>
+<ul>
+<li><strong>Rug and portraits:</strong> the game was loading only a small version of these textures (64 pixels for the portrait sheet). The new pieces have no built texture-streaming data, so the game read the wrong UV set: the fine weave UV instead of the one the pictures use. The three canvases and the rug now carry the right setting, as the bedroom's do, and load at the size the view needs.</li>
+<li><strong>Head:</strong> a code fix in the gaze system. When she sits, her capsule keeps facing where she sat down, 70° from the desk, while her body turns square with the chair. In a conversation the head turn was worked out from the 70° direction, and its upward pitch was applied about the wrong axis, so it came out as a roll: head back and to the side. The gaze now works in her body's real frame and pitches about her body's own side axis. Measured in Play, the side tilt of her eye line went from 56° to under 1°, and she turns about 28° to look straight at you. Glances while she works use the same frame. A new automated test covers this.</li>
+<li><strong>Chair:</strong> the chair's seat model is built facing 39° off its own axes, but it had been mounted as if it faced straight. Every angle the chair worked with read square, while the seat itself sat about 50° off the desk. It is now mounted at its true facing. Measured in Play, the seat faces the desk at 0.0° while she works. The empty chair now really stands at the 70° you asked for; before, it showed only about 20°.</li>
+<li><strong>Window lights' zone (then fixed):</strong> the four window lights stand in the window reveals, just outside the office's lighting zone, so the game filed them under the Level 3 passages. The zone now reaches into the reveals: all eight office lights and every spot you can stand count as the office, and the game no longer warns about them.</li>
+<li><strong>People vanishing (then fixed):</strong> when someone's body is put away while you are elsewhere, the game remembers where she stood and brings her back there. If that spot had become impossible (outside her room, or off the walkable floor), she was never brought back while you were near. Illyana was missing from the kitchen this way. Now the game drops such a spot and uses the room's own places, and Illyana appeared at the cooker as soon as you stood in the kitchen. Meredith comes back at her desk.</li>
+<li><strong>Checks:</strong> every Play test ran on the test save slot, and your live save was unchanged. The hotel's collision check still passes. The bedroom's grey stand-in blocks are gone too (see the bedroom tab).</li>
+</ul>
+</section>
 
 <section class="mak-card" id="chair">
 <h2>Hero desk, the swivel chair and the journal · 13 November</h2>

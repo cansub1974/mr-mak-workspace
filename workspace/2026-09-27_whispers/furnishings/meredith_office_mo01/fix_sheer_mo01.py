@@ -6,7 +6,10 @@ sage curtains should not have the white translucent curtains clipping through th
 Why: the sheer and the side curtains were simulated separately (mo01_cloth.py), with no collision between them. Settled, the sheer's
 hem and lower folds billow out to 33 cm from the wall face, through the curtains (rear-most folds from 16 cm): 178 of its 1020
 game-mesh vertices stood in front of the curtain behind which they hang, by up to 14.5 cm (worst near the floor).
-Fix, on the one shared game mesh SM_MO01_Sheer (all four windows): every sheer vertex that hangs behind a curtain (a curtain
+13 Nov (later, found building Meredith's bedroom MB01, whose two lake windows share this sheer): the free hem also flared
+sideways, up to 0.23 m beyond the curtains' outer edges below 2.4 m, a white skirt outside them; the sides are now gathered
+in behind the curtains first (see "Sides" below), then the depth rule runs.
+Fix, on the one shared game mesh SM_MO01_Sheer (all four office windows and both bedroom windows): every sheer vertex that hangs behind a curtain (a curtain
 vertex within 3.5 cm along the wall and 6 cm in height) goes at least CLEAR behind that curtain's rear-most fold there; the push
 is spread to its neighbours (decaying 0.8 per edge ring) so the cloth bends instead of creasing. Nothing moves forward; the open
 middle of the window keeps its simulated folds. Bounds kept: 2 cm off the wall face, and in front of the stone sill (0.13 m) at
@@ -82,6 +85,31 @@ def report(P, lim):
     return {"behind_curtains": int(cov.sum()), "too_far_forward": int((over > 1e-6).sum()), "worst_cm": round(float(max(over.max(), 0)) * 100, 2)}
 
 
+# Sides (13 Nov, found building Meredith's bedroom MB01, which shares this sheer): below 2.4 m the settled sheer's free
+# hem flared out to 0.23 m beyond the curtains' outer edges, so it showed as a white translucent skirt outside them. Its
+# sides are first gathered in behind each curtain: no vertex beyond the curtain's outer edge (a low percentile of the
+# curtain's x at that height) less SIDE_MARGIN; the outermost SIDE_BAND of fabric takes up the compression smoothly (tanh),
+# so the sheer between the curtains is unchanged. The depth rule below then runs on these positions.
+SIDE_MARGIN, SIDE_BAND = 0.03, 0.08
+Lc, Rc = co(bpy.data.meshes["SM_MO01_DrapeSide_L"]), co(bpy.data.meshes["SM_MO01_DrapeSide_R"])
+ZB = np.arange(0.0, 4.0, 0.05)
+def outer(C, z, side):
+    m = np.abs(C[:, 2] - z) < 0.06
+    return (np.percentile(C[m, 0], 1.0) if side < 0 else np.percentile(C[m, 0], 99.0)) if m.sum() > 3 else np.nan
+oL = np.array([outer(Lc, z, -1) for z in ZB]); oR = np.array([outer(Rc, z, 1) for z in ZB])
+okL, okR = np.isfinite(oL), np.isfinite(oR)
+limL = np.interp(S[:, 2], ZB[okL], oL[okL]) + SIDE_MARGIN; limR = np.interp(S[:, 2], ZB[okR], oR[okR]) - SIDE_MARGIN
+def soft(u, lim_):
+    start = lim_ - SIDE_BAND; over = u - start
+    return np.where(over > 0, start + SIDE_BAND * np.tanh(np.maximum(over, 0) / SIDE_BAND), u)
+side_before = dict(beyond_cm=round(float(max((S[:, 0] - limR).max(), (limL - S[:, 0]).max(), 0) * 100 + SIDE_MARGIN * 100), 2),
+                   vertices_beyond=int(((S[:, 0] > limR + SIDE_MARGIN) | (S[:, 0] < limL - SIDE_MARGIN)).sum()))
+S0 = S.copy()
+S = S.copy()
+S[:, 0] = np.where(S[:, 0] > 0, soft(S[:, 0], limR), -soft(-S[:, 0], -limL))
+assert (S[:, 0] < limR + 1e-9).all() and (S[:, 0] > limL - 1e-9).all()
+side_after = dict(max_gather_cm=round(float(np.abs(S[:, 0] - S0[:, 0]).max()) * 100, 2), moved_over_1mm=int((np.abs(S[:, 0] - S0[:, 0]) > 1e-3).sum()),
+                  middle_moved=int((np.abs(S0[:, 0]) < 0.30)[np.abs(S[:, 0] - S0[:, 0]) > 1e-4].sum()))
 lim = limits(S)
 before = report(S, lim)
 # required pushes (never forward), then spread along the edges so the cloth bends
@@ -106,7 +134,7 @@ assert after["too_far_forward"] == 0, after
 moved = np.abs(new[:, 1] - S[:, 1]) > 1e-3
 mid = np.abs(S[:, 0]) < 0.25
 sheer.vertices.foreach_set("co", new.astype(np.float32).ravel()); sheer.update()
-rec = {"before": before, "after": after, "moved_vertices": int(moved.sum()), "max_push_cm": round(float((S[:, 1] - new[:, 1]).max()) * 100, 2), "middle_max_push_cm": round(float((S[mid, 1] - new[mid, 1]).max()) * 100, 2), "moved_over_1mm": int(moved.sum()),
+rec = {"sides": dict(before=side_before, after=side_after, margin_m=SIDE_MARGIN, band_m=SIDE_BAND), "before": before, "after": after, "moved_vertices": int(moved.sum()), "max_push_cm": round(float((S[:, 1] - new[:, 1]).max()) * 100, 2), "middle_max_push_cm": round(float((S[mid, 1] - new[mid, 1]).max()) * 100, 2), "moved_over_1mm": int(moved.sum()),
        "params": {"clear_m": CLEAR, "near_x_m": NEAR_X, "near_z_m": NEAR_Z, "falloff_m": FALL}, "mesh": sheer.name,
        "users": sorted(o.name for o in bpy.data.objects if o.data == sheer)}
 bpy.ops.wm.save_mainfile()
@@ -153,7 +181,7 @@ for uv in me.uv_layers:
 c3 = co(me); lo, hi = c3.min(0), c3.max(0)
 entry = {"fingerprint": h.hexdigest(), "triangles": len(me.polygons), "vertices": len(me.vertices), "uv_layers": [u.name for u in me.uv_layers],
          "bounds_cm_ue": [[lo[0] * 100, -hi[1] * 100, lo[2] * 100], [hi[0] * 100, -lo[1] * 100, hi[2] * 100]], "fbx_bytes": p.stat().st_size,
-         "note": "13 Nov 2026: kept behind the side curtains (fix_sheer_mo01.py)"}
+         "note": "13 Nov 2026: kept behind the side curtains, in depth and at the sides (fix_sheer_mo01.py)"}
 for man_path in (REC / "Export_Manifest.json", OUT / "Export_Manifest.json"):
     if man_path.exists():
         man = json.loads(man_path.read_text())

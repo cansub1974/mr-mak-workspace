@@ -3,11 +3,11 @@
  "bounds_err_cm": 0.0,
  "bounds_before_y": [
   -30.9,
-  -7.09
+  -7.25
  ],
  "bounds_after_y": [
-  -30.9,
-  -7.25
+  -30.58,
+  -2.0
  ],
  "triangles": 1900,
  "uv_channels": 3,

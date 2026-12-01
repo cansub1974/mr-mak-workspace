@@ -1,18 +1,31 @@
 {
+ "sides": {
+  "before": {
+   "beyond_cm": 30.07,
+   "vertices_beyond": 111
+  },
+  "after": {
+   "max_gather_cm": 27.08,
+   "moved_over_1mm": 196,
+   "middle_moved": 0
+  },
+  "margin_m": 0.03,
+  "band_m": 0.08
+ },
  "before": {
-  "behind_curtains": 657,
-  "too_far_forward": 218,
+  "behind_curtains": 747,
+  "too_far_forward": 241,
   "worst_cm": 15.66
  },
  "after": {
-  "behind_curtains": 657,
+  "behind_curtains": 747,
   "too_far_forward": 0,
   "worst_cm": 0.0
  },
- "moved_vertices": 473,
+ "moved_vertices": 564,
  "max_push_cm": 15.66,
  "middle_max_push_cm": 3.58,
- "moved_over_1mm": 473,
+ "moved_over_1mm": 564,
  "params": {
   "clear_m": 0.015,
   "near_x_m": 0.035,
@@ -27,7 +40,7 @@
   "MO01 | W3-07 | Sheer"
  ],
  "export": {
-  "fingerprint": "f376db1f8c16c130b1d91fa9f807b2d1ba3af97a6e268b3d5c3a08a8e8f58809",
+  "fingerprint": "ec566e88ccf43949f69391dafc0d9d0fc5ab4e7139db707c27e89e205245fddb",
   "triangles": 1900,
   "vertices": 1020,
   "uv_layers": [
@@ -37,17 +50,17 @@
   ],
   "bounds_cm_ue": [
    [
-    -131.54027462005615,
-    -30.89510202407837,
+    -104.53512668609619,
+    -30.575251579284668,
     3.215465322136879
    ],
    [
-    128.4151315689087,
-    -7.249145209789276,
+    104.22042608261108,
+    -1.9999999552965164,
     370.5437660217285
    ]
   ],
-  "fbx_bytes": 320124,
-  "note": "13 Nov 2026: kept behind the side curtains (fix_sheer_mo01.py)"
+  "fbx_bytes": 320844,
+  "note": "13 Nov 2026: kept behind the side curtains, in depth and at the sides (fix_sheer_mo01.py)"
  }
 }
