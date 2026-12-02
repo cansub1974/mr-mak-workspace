@@ -71,7 +71,7 @@ $config = [ordered]@{
     options = @{ baseURL = $ModelUrl }
     models = [ordered]@{
       'inkling-2-mini' = @{ name = 'Inkling 2 Mini (default)'; limit = @{ context = 262144; output = 32768 }; attachment = $true; modalities = @{ input = @('text','image'); output = @('text') } }
-      'flash-next'   = @{ name = 'Flash-Next (fallback; the Ascent swaps models)'; limit = @{ context = 131072; output = 32768 }; attachment = $true; modalities = @{ input = @('text','image'); output = @('text') } }
+      'flash-next'   = @{ name = 'Flash-Next (fallback; the Ascent swaps models)'; limit = @{ context = 262144; output = 32768 }; attachment = $true; modalities = @{ input = @('text','image'); output = @('text') } }
       'gpt-oss-120b' = @{ name = 'gpt-oss-120b'; limit = @{ context = 131072; output = 32768 } }
       'qwen3.8-27b'  = @{ name = 'Qwen3.8-27B'; limit = @{ context = 262144; output = 32768 }; attachment = $true; modalities = @{ input = @('text','image'); output = @('text') } }
     } } }

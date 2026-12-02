@@ -29,7 +29,7 @@ Restart: `sudo systemctl restart <service>`; containers `sudo docker restart <na
 
 Default chat model: Inkling 2 Mini (`[inkling-2-mini]` in `~/llm/chat.ini`, load-on-startup).
 The chat service runs the newer build `~/src/llama.cpp-inkling` (its drop-in `work-lan.conf`); the old
-`~/src/llama.cpp` build is kept. Flash-Next (context 131072), Qwen3.8-27B and gpt-oss-120b stay listed;
+`~/src/llama.cpp` build is kept. Flash-Next (context 262144), Qwen3.8-27B and gpt-oss-120b stay listed;
 the router holds one model, so picking another swaps it in for BCW too. Inkling leaves about 40 GB
 free; Flash-Next filled memory. Undo the switch: `bash ~/inkling-switch.sh revert`.
 
@@ -56,7 +56,7 @@ model swaps them (about a minute).
   decision): two answers at once, any conversation may use the full 262144;
   a third request waits. Keep both lines. Leaves about 40 GB free, so
   ComfyUI image jobs run beside it and BCW's image pause stays off.
-- `flash-next`: Qwen3.8-Flash-Next, context 131072, fallback. It fills memory
+- `flash-next`: Qwen3.8-Flash-Next, context 262144 (owner, 2 Dec 2026), fallback. It fills memory
   (about 98 GB): with it loaded, BCW needs Library > Ascent services >
   "Pause chat while images are made" ticked. Switch back to Inkling after use.
 - `gpt-oss-120b`: 128k context, text only, fallback.

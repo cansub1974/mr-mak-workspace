@@ -36,6 +36,15 @@ ALREADY INSTALLED? Close OpenCode and run LEAN-OPENCODE.bat instead: it applies 
 /rampup to the existing install in a few seconds, and keeps the old settings as opencode.json.bak-<date>.
 If the Ascent was not reachable, the Gitea step is skipped with a message; re-run the .bat later.
 
+FLASH-NEXT AT FULL CONTEXT (262144 tokens instead of 131072)
+- Close OpenCode and, when nobody is using BCW chat, run FLASH-NEXT-FULL-CONTEXT.bat once. It changes Flash-Next on the
+  Ascent (asks for the bmt01 password twice: SSH, then sudo), restarts the Ascent's chat service (BCW chat is back in about
+  a minute) and then sets OpenCode to match. Both old settings are kept as backups. Re-running is safe.
+- Then in BCW's model server settings type 262144 as Flash-Next's context and Save (blank gives 131072). Every BCW
+  user gets the full context and BCW answers one at a time (owner's choice, 2 December 2026).
+- With Flash-Next loaded the Ascent has about 1 GB of memory spare; BCW image jobs still need "Pause chat while images
+  are made" ticked. A very long OpenCode chat and a long BCW chat at the same time share the context and one can fail.
+
 CHOOSE TOOLS AND SKILLS FOR ONE FOLDER
 - Run CHOOSE-OPENCODE-TOOLS.bat (or drop a project folder on it) and pick the folder. Tick the MCP tools (Playwright,
   Blender, FreeCAD, ComfyUI) and the skills OpenCode should use there, then Save. It writes opencode.json in that folder;
