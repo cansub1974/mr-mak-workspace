@@ -1,5 +1,5 @@
 <h1>BCW and the Ascent: Administrator Manual</h1>
-<p class="subtitle">Bingo Collaborative Workspace V0.20, the Ascent GX10 AI server and the HAL3000 tools. For the ICPM and whoever looks after the system. November 2026.</p>
+<p class="subtitle">Bingo Collaborative Workspace V0.21, the Ascent GX10 AI server and the HAL3000 tools. For the ICPM and whoever looks after the system. December 2026. This manual and the User Manual are also in BCW under <span class="ui">Manuals</span>; the Administrator Manual shows only for people who can manage accounts.</p>
 <div class="box"><p>This manual explains what the system can do and how to run it day to day. It is written for administrators, not programmers. Everyday features (the Assistant, Library search, calendar, reporting) are explained in the <strong>User Manual</strong>; this manual covers setting up, looking after and fixing the system.</p></div>
 <!--TOC-->
 
@@ -340,7 +340,7 @@
 <ol>
 <li>Pick a quiet time. Take a backup.</li>
 <li>Ask users to finish and save their work.</li>
-<li>Plug in the update USB and run <code>UPDATE-BCW-V0.20.bat</code> (or the batch file for the newest version) at its root. It checks the kit and opens Maintenance.</li>
+<li>Plug in the update USB and run <code>UPDATE-BCW-V0.21.bat</code> (or the batch file for the newest version) at its root. It checks the kit and opens Maintenance.</li>
 <li>Choose <span class="ui">Update</span>, the existing installation and the release folder on the USB. <strong>Never choose Install over an existing system.</strong></li>
 <li>Press <span class="ui">Check / Preview</span>. Confirm the versions, the data location and that a backup will be taken.</li>
 <li>Press <span class="ui">Run selected action</span>. It copies and checks the new release, backs up, upgrades the data and restarts the services.</li>
@@ -455,7 +455,7 @@
 <p><strong>Taking work fixes home:</strong></p>
 <ol>
 <li>Plug the Transcend into the Ascent.</li>
-<li>Run the export command in <code>BCW-V0.20-WORK-UPGRADE.txt</code>, under <em>Development at work</em>.</li>
+<li>Run the export command in <code>BCW-V0.21-WORK-UPGRADE.txt</code>, under <em>Development at work</em>.</li>
 <li>Eject the drive safely.</li>
 <li>At home, the fixes are merged with the main code.</li>
 </ol>
@@ -506,11 +506,11 @@
 <h2>13. What's on the Transcend USB</h2>
 <div class="wrap"><table>
 <tr><th>Item</th><th>Purpose</th></tr>
-<tr><td><code>Manuals</code></td><td>This manual and the User Manual (HTML and PDF).</td></tr>
-<tr><td><code>BCW-V0.20-WORK-UPGRADE.txt</code></td><td>Step-by-step: what's new and how to update HAL3000 to V0.20 (from V0.18 or V0.19).</td></tr>
-<tr><td><code>UPDATE-BCW-V0.20.bat</code> and <code>BCW-V0.20\BCW-release</code></td><td>The checked V0.20 update kit.</td></tr>
-<tr><td><code>BCW-V0.20\Development</code></td><td>The latest code bundle and the code-sync rules.</td></tr>
-<tr><td><code>BCW-V0.19</code>, <code>BCW-V0.18</code> and their files</td><td>Earlier releases.</td></tr>
+<tr><td><code>Manuals</code></td><td>This manual and the User Manual (HTML and PDF). Since V0.21 they are also in BCW under <span class="ui">Manuals</span>.</td></tr>
+<tr><td><code>BCW-V0.21-WORK-UPGRADE.txt</code></td><td>Step-by-step: what's new and how to update HAL3000 to V0.21 (from V0.18, V0.19 or V0.20).</td></tr>
+<tr><td><code>UPDATE-BCW-V0.21.bat</code> and <code>BCW-V0.21\BCW-release</code></td><td>The checked V0.21 update kit.</td></tr>
+<tr><td><code>BCW-V0.21\Development</code></td><td>The latest code bundle and the code-sync rules.</td></tr>
+<tr><td><code>BCW-V0.20</code>, <code>BCW-V0.19</code>, <code>BCW-V0.18</code> and their files</td><td>Earlier releases.</td></tr>
 <tr><td><code>OpenCode-HAL3000\LEAN-OPENCODE.bat</code></td><td>Makes an installed OpenCode lean (MCP tools in agents), with fewer approvals and <code>/rampup</code>. Close OpenCode first.</td></tr>
 <tr><td><code>BCW-V0.17</code> and the V0.17 files</td><td>The previous release (connecting the Ascent is described in <code>BCW-V0.17-WORK-UPGRADE.txt</code>).</td></tr>
 <tr><td><code>OpenCode-HAL3000</code>, <code>Blender-HAL3000</code>, <code>GIMP-HAL3000</code>, <code>Tools-HAL3000</code></td><td>The HAL3000 tools (section 9).</td></tr>

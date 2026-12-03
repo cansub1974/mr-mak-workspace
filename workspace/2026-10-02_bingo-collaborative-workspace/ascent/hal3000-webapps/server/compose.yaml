@@ -1,0 +1,13 @@
+# HAL3000 apps server, separate from BCW. Add-WebApps.ps1 fills in the folders and the port.
+services:
+  web:
+    image: hal-apps-web:1
+    ports: ["__PORT__:80"]
+    volumes: ["__SITE__:/usr/share/nginx/html:ro"]
+    mem_limit: 256m
+    restart: unless-stopped
+  api:
+    image: hal-apps-api:1
+    volumes: ["__API__:/code:ro"]
+    mem_limit: 2g
+    restart: unless-stopped

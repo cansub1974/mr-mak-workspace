@@ -1,0 +1,13 @@
+# The offline library store: build-kit.sh caches these (and the starter's) so npm can install them on HAL3000.
+# Add a line, rebuild the kit at home, copy it to the USB and run ADD-WEB-APPS.bat again.
+react react-dom react-router
+vite @vitejs/plugin-react typescript @types/react @types/react-dom @types/node vitest
+tailwindcss @tailwindcss/vite lucide-react
+echarts plotly.js-dist-min @types/plotly.js-dist-min d3 @types/d3
+three @types/three @react-three/fiber @react-three/drei
+@tanstack/react-table
+mathjs katex @types/katex
+exceljs papaparse @types/papaparse
+jspdf jspdf-autotable pdf-lib
+zod react-hook-form @hookform/resolvers
+date-fns zustand
